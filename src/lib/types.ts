@@ -16,6 +16,8 @@ export interface GameCardData {
   iap: boolean;
   rank: number;
   idNum: number;
+  /** Set for GameMonetize games without a page of their own: they play on /play/?g=<hash>. */
+  href?: string;
 }
 
 export type GameSource = "playgama" | "gamemonetize";
@@ -82,6 +84,8 @@ export interface CatalogMeta {
   totalMobile: number;
   totalIap: number;
   totalGameMonetize: number;
+  /** Every playable GameMonetize game, the ones with pages included (/more-games/). */
+  totalMoreGames: number;
   clid: string;
   genres: GenreMeta[];
   tags: TagMeta[];

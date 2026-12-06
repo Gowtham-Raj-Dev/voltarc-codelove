@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "/",
     "/games/",
+    "/more-games/",
     "/categories/",
     "/trending/",
     "/new-games/",

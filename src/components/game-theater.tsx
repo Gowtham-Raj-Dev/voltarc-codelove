@@ -54,8 +54,8 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
   const normalizedAllow = useMemo(() => normalizeGameAllow(game.allow), [game.allow]);
 
   const descriptionBlocks = useMemo(
-    () => parseDescriptionParagraphs(game.description),
-    [game.description]
+    () => parseDescriptionParagraphs(game.description || game.shortDesc),
+    [game.description, game.shortDesc]
   );
 
   useEffect(() => {
@@ -147,7 +147,7 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
       <div className="mx-auto max-w-[1440px] space-y-10 px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            href="/games/"
+            href={game.href ? "/more-games/" : "/games/"}
             className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs sm:text-sm font-medium text-ink-2 transition hover:border-[#FF1E42]/50 hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4 text-[#FF1E42]" />
@@ -251,7 +251,7 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
                       onClick={handleStartGame}
-                      data-cl={`Play · ${game.source === "gamemonetize" ? "gm" : "pg"}`}
+                      data-cl={`Play · ${game.source === "gamemonetize" ? "gm" : "pg"}${game.href ? ` · ${game.title.slice(0, 80)}` : ""}`}
                       className="inline-flex items-center gap-2.5 rounded-full bg-[#FF1E42] px-8 py-3.5 text-sm sm:text-base font-extrabold text-white shadow-[0_12px_36px_rgba(255,30,66,0.5)] hover:bg-[#FF3355]"
                     >
                       <Play className="h-5 w-5 fill-current" />
@@ -381,6 +381,7 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
                 </div>
 
                 <div className="flex items-center gap-2">
+                  {!game.href && (
                   <motion.button
                     type="button"
                     whileTap={{ scale: 0.9 }}
@@ -394,6 +395,7 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
                     <Heart className={`h-4 w-4 ${favored ? "fill-[#FF1E42] text-[#FF1E42]" : ""}`} />
                     {favored ? "Favorited" : "Favorite"}
                   </motion.button>
+                  )}
 
                   <button
                     type="button"

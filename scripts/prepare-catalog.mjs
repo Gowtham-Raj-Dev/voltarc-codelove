@@ -23,13 +23,21 @@ const playgamaHits = Array.isArray(raw)
   ? raw
   : (raw.segments ?? []).flatMap((segment) => segment.hits ?? []);
 
-// GameMonetize games (scripts/sync-gamemonetize.mjs) are spread through the Playgama order, so they show up
-// in every homepage section and category page instead of sitting at the very end.
+// GameMonetize games with their own page (scripts/sync-gamemonetize.mjs) are spread through the Playgama order,
+// most played first, so they show up in every homepage section and category page instead of sitting at the end.
 const GM_FILE = path.join(ROOT, "gamemonetize.json");
-const gmHits = fs.existsSync(GM_FILE) ? (JSON.parse(fs.readFileSync(GM_FILE, "utf8")).games ?? []) : [];
+const gmHits = (fs.existsSync(GM_FILE) ? (JSON.parse(fs.readFileSync(GM_FILE, "utf8")).games ?? []) : [])
+  .map((g, i) => ({ g, i }))
+  .sort((a, b) => (a.g.gmRank ?? 99999) - (b.g.gmRank ?? 99999) || a.i - b.i)
+  .map((x) => x.g);
+// Every other GameMonetize game: listed on /more-games/ and played on /play/?g=<hash> (no page of its own).
+const GM_CATALOG_FILE = path.join(ROOT, "gamemonetize-catalog.json");
+const gmCatalog = fs.existsSync(GM_CATALOG_FILE)
+  ? JSON.parse(fs.readFileSync(GM_CATALOG_FILE, "utf8"))
+  : { updated: "", count: 0, cats: [], games: [] };
 const rawHits = [];
 {
-  const every = gmHits.length ? Math.max(8, Math.floor(playgamaHits.length / gmHits.length)) : Infinity;
+  const every = gmHits.length ? Math.max(3, Math.floor(playgamaHits.length / gmHits.length)) : Infinity;
   let gi = 0;
   for (let i = 0; i < playgamaHits.length; i++) {
     if (gi < gmHits.length && i >= 4 && (i - 4) % every === 0) rawHits.push(gmHits[gi++]);
@@ -368,6 +376,7 @@ const meta = {
   totalMobile: fullGames.filter((g) => g.mobile).length,
   totalIap: fullGames.filter((g) => g.iap).length,
   totalGameMonetize: fullGames.filter((g) => g.source === "gamemonetize").length,
+  totalMoreGames: gmCatalog.count || gmCatalog.games.length,
   clid: clidMatch?.[1] ?? "",
   genres: genresList,
   tags: tagsList,
@@ -403,7 +412,28 @@ fs.writeFileSync(path.join(PUBLIC_DATA_DIR, "games-index.json"), JSON.stringify(
       total: fullGames.length,
       playgama: fullGames.filter((g) => g.source === "playgama").length,
       gamemonetize: fullGames.filter((g) => g.source === "gamemonetize").length,
+      gamemonetizeAll: gmCatalog.games.length,
       history: history.slice(-180),
+    })
+  );
+}
+
+// /more-games/ + /play/: the full GameMonetize list for the browser (top.json first, all.json on demand),
+// and the first cards for the server-rendered page.
+{
+  const MORE_DIR = path.join(PUBLIC_DATA_DIR, "more");
+  fs.mkdirSync(MORE_DIR, { recursive: true });
+  const head = { updated: gmCatalog.updated, count: gmCatalog.games.length, cats: gmCatalog.cats };
+  fs.writeFileSync(path.join(MORE_DIR, "all.json"), JSON.stringify({ ...head, games: gmCatalog.games }));
+  fs.writeFileSync(path.join(MORE_DIR, "top.json"), JSON.stringify({ ...head, games: gmCatalog.games.slice(0, 480) }));
+  const catCounts = new Map();
+  for (const row of gmCatalog.games) catCounts.set(row[2], (catCounts.get(row[2]) || 0) + 1);
+  fs.writeFileSync(
+    path.join(GENERATED_DIR, "more-games.json"),
+    JSON.stringify({
+      ...head,
+      catCounts: gmCatalog.cats.map((name, i) => ({ name, i, count: catCounts.get(i) || 0 })).sort((a, b) => b.count - a.count),
+      games: gmCatalog.games.slice(0, 48),
     })
   );
 }

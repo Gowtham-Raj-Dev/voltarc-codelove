@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Compass,
   Flame,
+  Gamepad2,
   Grid2x2,
   Heart,
   History,
@@ -26,12 +27,13 @@ import { useGameIndex } from "@/lib/use-game-index";
 import type { GameCardData } from "@/lib/types";
 
 const NAV_LINKS = [
-  { href: "/", label: "Discover", icon: Compass },
-  { href: "/categories/", label: "Categories", icon: Grid2x2 },
-  { href: "/new-games/", label: "New Games", icon: Sparkles },
-  { href: "/trending/", label: "Trending", icon: Flame },
-  { href: "/collections/", label: "Collections", icon: Layers },
-  { href: "/community/", label: "Community", icon: Sparkles },
+  { href: "/", label: "Discover", icon: Compass, wide: false },
+  { href: "/categories/", label: "Categories", icon: Grid2x2, wide: false },
+  { href: "/new-games/", label: "New Games", icon: Sparkles, wide: false },
+  { href: "/trending/", label: "Trending", icon: Flame, wide: true },
+  { href: "/collections/", label: "Collections", icon: Layers, wide: true },
+  { href: "/more-games/", label: "More Games", icon: Gamepad2, wide: false },
+  { href: "/community/", label: "Community", icon: Sparkles, wide: true },
 ] as const;
 
 function normalizeRoute(path: string) {
@@ -138,12 +140,12 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-200 ${isActive
+                  className={`${item.wide ? "hidden xl:inline-flex" : "inline-flex"} items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition-all duration-200 2xl:px-3.5 ${isActive
                     ? "bg-elevated text-ink shadow-[inset_0_0_0_1px_rgba(255,30,66,0.45)]"
                     : "text-ink-2 hover:text-ink hover:bg-elevated/60"
                     }`}
                 >
-                  <Icon className={`h-3.5 w-3.5 ${isActive ? "text-[#FF1E42]" : "text-ink-3"}`} />
+                  <Icon className={`hidden h-3.5 w-3.5 2xl:inline ${isActive ? "text-[#FF1E42]" : "text-ink-3"}`} />
                   {item.label}
                 </Link>
               );

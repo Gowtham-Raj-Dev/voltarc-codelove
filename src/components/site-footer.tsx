@@ -46,6 +46,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/more-games/" className="hover:text-[#FF1E42] transition-colors">
+                  More Free Games
+                </Link>
+              </li>
+              <li>
                 <Link href="/trending/" className="hover:text-[#FF1E42] transition-colors">
                   Trending Now
                 </Link>

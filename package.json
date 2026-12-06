@@ -1,5 +1,5 @@
 {
-  "name": "playgama-codelove",
+  "name": "voltarc-codelove",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -12,7 +12,7 @@
     "dev": "npm run prepare:data && next dev",
     "prebuild": "npm run prepare:data",
     "build": "next build",
-    "postbuild": "node scripts/fix-static-export.mjs",
+    "postbuild": "node scripts/fix-static-export.mjs && node scripts/trim-export.mjs",
     "start": "npx serve@latest out",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit"

@@ -39,9 +39,12 @@ export function GameCarousel({
   const scrollerRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
   const [isPaused, setIsPaused] = useState(false);
+  // The mirrored copy for the seamless loop is added only in the browser, so the static HTML carries each card once.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const shouldLoop = autoLoop && games.length >= 5;
-  const renderedGames = shouldLoop ? [...games, ...games] : games;
+  const renderedGames = shouldLoop && mounted ? [...games, ...games] : games;
 
   const resolvedWidth =
     cardWidthClass ??

@@ -29,6 +29,7 @@ export function GameCard({
   const usePortraitFrame =
     aspect === "portrait" || (aspect === "adaptive" && isVerticalOnly);
 
+  const href = game.href ?? `/game/${game.slug}/`;
   const primaryGenre = game.genres[0] ? formatSlugLabel(game.genres[0]) : "Arcade";
   const imgSrc = usePortraitFrame
     ? game.icon || game.preview
@@ -46,7 +47,7 @@ export function GameCard({
           usePortraitFrame ? "aspect-[3/4]" : "aspect-video"
         }`}
       >
-        <Link href={`/game/${game.slug}/`} className="block h-full w-full" aria-label={`Play ${game.title}`}>
+        <Link href={href} className="block h-full w-full" aria-label={`Play ${game.title}`}>
           {!usePortraitFrame && isVerticalOnly ? (
             <>
               <img
@@ -94,7 +95,8 @@ export function GameCard({
           )}
         </div>
 
-        {/* Top-Right Interactive Favorite Button */}
+        {/* Top-Right Interactive Favorite Button (games on the shared /play/ page are not kept in favorites) */}
+        {!game.href && (
         <motion.button
           type="button"
           whileTap={{ scale: 0.8 }}
@@ -110,10 +112,11 @@ export function GameCard({
         >
           <Heart className={`h-4 w-4 ${favored ? "fill-[#FF1E42]" : ""}`} />
         </motion.button>
+        )}
       </div>
 
       {/* Card Body (Adaptive Black & White) */}
-      <Link href={`/game/${game.slug}/`} className="flex flex-1 flex-col justify-between p-3.5">
+      <Link href={href} className="flex flex-1 flex-col justify-between p-3.5">
         <div>
           <h3 className="font-heading line-clamp-1 text-[15px] font-bold text-ink transition-colors group-hover:text-[#FF1E42]">
             {game.title}
