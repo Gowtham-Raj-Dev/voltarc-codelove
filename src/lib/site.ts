@@ -47,6 +47,7 @@ export const CODELOVE_NETWORK = {
     { name: "JavaPlay", url: "https://javaplay.codelove.in", desc: "Classic Java J2ME games online" },
     { name: "Webly – Website Tools", url: "https://webly.codelove.in", desc: "Free website tools: analytics, SEO audit & site checks" },
     { name: "Minisites – Small Website", url: "https://minisites.codelove.in", desc: "Free small website builder" },
+    { name: "Noise Remover", url: "https://noiseremover.codelove.in", desc: "Free AI noise remover & audio tools" },
     { name: "CodeLove Apps", url: "https://apps.codelove.in", desc: "Free Android apps & games" },
     { name: "Gowtham Portfolio", url: "https://gowtham.codelove.in", desc: "Creative developer portfolio" },
   ],
