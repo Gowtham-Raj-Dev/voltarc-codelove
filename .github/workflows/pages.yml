@@ -27,11 +27,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Sync Playgama catalog
+      - name: Sync Playgama + GameMonetize catalogs
         id: sync
         run: |
           npm run sync:soft
-          if git status --porcelain games.json | grep -q 'games.json'; then
+          node scripts/sync-gamemonetize.mjs --soft
+          if git status --porcelain games.json gamemonetize.json | grep -q '\.json'; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -47,9 +48,9 @@ jobs:
           if [ "${{ github.event_name }}" != "push" ] && [ "${{ steps.sync.outputs.changed }}" = "true" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add games.json
+            git add games.json gamemonetize.json
             if ! git diff --cached --quiet; then
-              git commit -m "Auto-sync Playgama game catalog"
+              git commit -m "Auto-sync Playgama + GameMonetize game catalogs"
               git pull --rebase origin main || true
               git push origin HEAD:main || echo "Warning: could not push synced games.json back to main"
             fi

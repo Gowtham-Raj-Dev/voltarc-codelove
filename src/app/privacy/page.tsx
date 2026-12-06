@@ -17,7 +17,7 @@ export default function PrivacyPage() {
           {SITE.name} stores your Favorites, Recently Played game slugs, and Recent Searches strictly in your own browser&apos;s <code className="text-ink">localStorage</code>. We do not require user accounts or store personal profiles on our servers.
         </p>
         <p>
-          When you click &ldquo;Play Now&rdquo; on a game, the game opens inside an embedded Playgama iframe. Playgama and embedded game providers may use cookies or local storage inside the iframe to save game progress, process optional in-game purchases, and serve in-game advertising in accordance with their privacy policies.
+          When you click &ldquo;Play Now&rdquo; on a game, the game opens inside an embedded Playgama or GameMonetize iframe. Playgama, GameMonetize and embedded game providers may use cookies or local storage inside the iframe to save game progress, process optional in-game purchases, and serve in-game advertising in accordance with their privacy policies.
         </p>
         <p>
           Questions? Contact us at{" "}

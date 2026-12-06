@@ -18,8 +18,12 @@ export interface GameCardData {
   idNum: number;
 }
 
+export type GameSource = "playgama" | "gamemonetize";
+
 export interface FullGameRecord extends GameCardData {
   id: string;
+  /** Which catalog serves (and pays for) the game. */
+  source: GameSource;
   description: string;
   howToPlayText: string;
   gameURL: string;
@@ -77,6 +81,7 @@ export interface CatalogMeta {
   totalHorizontal: number;
   totalMobile: number;
   totalIap: number;
+  totalGameMonetize: number;
   clid: string;
   genres: GenreMeta[];
   tags: TagMeta[];

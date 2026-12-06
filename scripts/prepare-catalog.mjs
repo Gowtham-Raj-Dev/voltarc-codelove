@@ -19,9 +19,24 @@ if (!fs.existsSync(SOURCE_FILE)) {
 }
 
 const raw = JSON.parse(fs.readFileSync(SOURCE_FILE, "utf8"));
-const rawHits = Array.isArray(raw)
+const playgamaHits = Array.isArray(raw)
   ? raw
   : (raw.segments ?? []).flatMap((segment) => segment.hits ?? []);
+
+// GameMonetize games (scripts/sync-gamemonetize.mjs) are spread through the Playgama order, so they show up
+// in every homepage section and category page instead of sitting at the very end.
+const GM_FILE = path.join(ROOT, "gamemonetize.json");
+const gmHits = fs.existsSync(GM_FILE) ? (JSON.parse(fs.readFileSync(GM_FILE, "utf8")).games ?? []) : [];
+const rawHits = [];
+{
+  const every = gmHits.length ? Math.max(8, Math.floor(playgamaHits.length / gmHits.length)) : Infinity;
+  let gi = 0;
+  for (let i = 0; i < playgamaHits.length; i++) {
+    if (gi < gmHits.length && i >= 4 && (i - 4) % every === 0) rawHits.push(gmHits[gi++]);
+    rawHits.push(playgamaHits[i]);
+  }
+  while (gi < gmHits.length) rawHits.push(gmHits[gi++]);
+}
 
 function stripHtml(text = "") {
   return String(text)
@@ -99,12 +114,14 @@ for (let idx = 0; idx < rawHits.length; idx++) {
   const icon = g.images?.[1] || g.images?.[0] || "";
   const iap = g.inGamePurchases === "Yes";
   const languages = Array.isArray(g.supportedLanguages) ? g.supportedLanguages : [];
-  const idNum = Number(g.id) || 0;
+  const source = g.source === "gamemonetize" ? "gamemonetize" : "playgama";
+  const idNum = Number(source === "gamemonetize" ? g.gmId : g.id) || 0;
   const shortDesc = makeShortDesc(g.description || g.howToPlayText || "", 155);
 
   const fullRecord = {
     id: String(g.id),
     idNum,
+    source,
     rank: idx,
     slug: g.slug,
     title: g.title || g.slug,
@@ -339,8 +356,8 @@ const collectionsDef = [
   },
 ];
 
-// Extract CLID if present
-const clidMatch = (fullGames[0]?.gameURL || "").match(/clid=([^&]+)/);
+// Extract CLID if present (from a Playgama game; GameMonetize URLs carry none)
+const clidMatch = (fullGames.find((g) => g.source === "playgama")?.gameURL || "").match(/clid=([^&]+)/);
 
 const meta = {
   totalGames: fullGames.length,
@@ -350,6 +367,7 @@ const meta = {
   totalHorizontal: fullGames.filter((g) => g.orientation !== "vertical").length,
   totalMobile: fullGames.filter((g) => g.mobile).length,
   totalIap: fullGames.filter((g) => g.iap).length,
+  totalGameMonetize: fullGames.filter((g) => g.source === "gamemonetize").length,
   clid: clidMatch?.[1] ?? "",
   genres: genresList,
   tags: tagsList,

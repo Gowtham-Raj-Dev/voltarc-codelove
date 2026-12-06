@@ -30,7 +30,7 @@ export default function AboutPage() {
           <a href={SITE.authorUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink hover:text-[#FF1E42]">
             {SITE.author}
           </a>
-          . Game delivery and runtime hosting are powered by the Playgama catalog, while discovery, filtering, orientation-aware stages, favorites, and play history run cleanly in your browser.
+          . Game delivery and runtime hosting are powered by the Playgama and GameMonetize catalogs, while discovery, filtering, orientation-aware stages, favorites, and play history run cleanly in your browser.
         </p>
         <div className="pt-2">
           <Link

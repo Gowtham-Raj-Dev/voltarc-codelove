@@ -251,6 +251,7 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
                       onClick={handleStartGame}
+                      data-cl={`Play · ${game.source === "gamemonetize" ? "gm" : "pg"}`}
                       className="inline-flex items-center gap-2.5 rounded-full bg-[#FF1E42] px-8 py-3.5 text-sm sm:text-base font-extrabold text-white shadow-[0_12px_36px_rgba(255,30,66,0.5)] hover:bg-[#FF3355]"
                     >
                       <Play className="h-5 w-5 fill-current" />

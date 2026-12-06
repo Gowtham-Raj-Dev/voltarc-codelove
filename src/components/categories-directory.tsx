@@ -34,7 +34,7 @@ export function CategoriesDirectory() {
               Browse Game Categories
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-ink-2">
-              Every genre page is statically generated with live counts from {CATALOG_META.totalGames.toLocaleString()} Playgama HTML5 titles.
+              Every genre page is statically generated with live counts from {CATALOG_META.totalGames.toLocaleString()} Playgama and GameMonetize HTML5 titles.
             </p>
           </div>
 

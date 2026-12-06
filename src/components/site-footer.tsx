@@ -195,7 +195,7 @@ export function SiteFooter() {
             >
               {SITE.publisher}
             </a>{" "}
-            · Game catalog powered by Playgama.
+            · Game catalog powered by Playgama and GameMonetize.
           </p>
           <p>Instant HTML5 &amp; WebGL games streamed directly in your browser.</p>
         </div>
