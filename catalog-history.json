@@ -1,0 +1,819 @@
+[
+ {
+  "date": "2026-11-27",
+  "pg": 3082,
+  "gm": 0,
+  "added": [
+   {
+    "s": "destroy-a-billion-dollars",
+    "t": "Destroy a Billion Dollars",
+    "src": "pg"
+   },
+   {
+    "s": "throw-food-animal-tycoon",
+    "t": "Throw Food: Animal Tycoon",
+    "src": "pg"
+   },
+   {
+    "s": "escape-chase",
+    "t": "Escape Chase",
+    "src": "pg"
+   },
+   {
+    "s": "chop-survivor",
+    "t": "Chop Survivor",
+    "src": "pg"
+   },
+   {
+    "s": "zomboblox-2-real-online",
+    "t": "Zomboblox 2: Real Online",
+    "src": "pg"
+   },
+   {
+    "s": "paws-bowls-logic-puzzle",
+    "t": "Paws & Bowls: Logic Puzzle",
+    "src": "pg"
+   },
+   {
+    "s": "crossum",
+    "t": "Crossum",
+    "src": "pg"
+   },
+   {
+    "s": "draw-a-monster",
+    "t": "Draw a Monster",
+    "src": "pg"
+   },
+   {
+    "s": "tnt-mining",
+    "t": "TNT Mining",
+    "src": "pg"
+   },
+   {
+    "s": "ballpit-clean-master",
+    "t": "Ballpit Clean Master",
+    "src": "pg"
+   },
+   {
+    "s": "kingdom-realms-tower-defense",
+    "t": "Kingdom Realms: Tower Defense",
+    "src": "pg"
+   }
+  ],
+  "removed": 3,
+  "launch": true
+ },
+ {
+  "date": "2026-11-28",
+  "pg": 3084,
+  "gm": 0,
+  "added": [
+   {
+    "s": "crownbreaker",
+    "t": "Crownbreaker",
+    "src": "pg"
+   },
+   {
+    "s": "zombie-army-rush",
+    "t": "Zombie Army Rush",
+    "src": "pg"
+   },
+   {
+    "s": "cat-blocks",
+    "t": "Cat Blocks",
+    "src": "pg"
+   },
+   {
+    "s": "ragdoll-rumble-online",
+    "t": "Ragdoll Rumble: Online",
+    "src": "pg"
+   }
+  ],
+  "removed": 2
+ },
+ {
+  "date": "2026-11-29",
+  "pg": 3085,
+  "gm": 0,
+  "added": [
+   {
+    "s": "obby-eggs-grab-escape",
+    "t": "Obby Eggs: Grab, Escape",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
+ },
+ {
+  "date": "2026-11-30",
+  "pg": 3085,
+  "gm": 0,
+  "added": [],
+  "removed": 0
+ },
+ {
+  "date": "2026-12-01",
+  "pg": 3092,
+  "gm": 0,
+  "added": [
+   {
+    "s": "yummy-toast",
+    "t": "Yummy Toast",
+    "src": "pg"
+   },
+   {
+    "s": "yummy-churros-ice-cream",
+    "t": "Yummy Churros Ice Cream",
+    "src": "pg"
+   },
+   {
+    "s": "my-glam-hair-salon",
+    "t": "My Glam Hair Salon",
+    "src": "pg"
+   },
+   {
+    "s": "janggi-9-dan-korean-chess",
+    "t": "Janggi 9 Dan: Korean Chess",
+    "src": "pg"
+   },
+   {
+    "s": "zen-drop-jigsaw-solitaire",
+    "t": "Zen Drop: Jigsaw Solitaire",
+    "src": "pg"
+   },
+   {
+    "s": "stickman-warriors-duel",
+    "t": "Stickman Warriors Duel",
+    "src": "pg"
+   },
+   {
+    "s": "stickman-sniper",
+    "t": "Stickman Sniper",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
+ },
+ {
+  "date": "2026-12-02",
+  "pg": 3095,
+  "gm": 0,
+  "added": [
+   {
+    "s": "cheaters-only",
+    "t": "Cheaters Only",
+    "src": "pg"
+   },
+   {
+    "s": "caveman-tower-battle",
+    "t": "Caveman Tower Battle",
+    "src": "pg"
+   },
+   {
+    "s": "drift--smash",
+    "t": "Drift & Smash!",
+    "src": "pg"
+   },
+   {
+    "s": "ring-rush",
+    "t": "Ring Rush",
+    "src": "pg"
+   },
+   {
+    "s": "draw-one-part-clever-fixes",
+    "t": "Draw One Part: Clever Fixes",
+    "src": "pg"
+   }
+  ],
+  "removed": 2
+ },
+ {
+  "date": "2026-12-03",
+  "pg": 3107,
+  "gm": 0,
+  "added": [
+   {
+    "s": "cubes-go-pop",
+    "t": "Cubes Go Pop!",
+    "src": "pg"
+   },
+   {
+    "s": "build-a-car",
+    "t": "Build A Car!",
+    "src": "pg"
+   },
+   {
+    "s": "clean-the-planet",
+    "t": "Clean the Planet",
+    "src": "pg"
+   },
+   {
+    "s": "chameleon-hunt",
+    "t": "Chameleon Hunt",
+    "src": "pg"
+   },
+   {
+    "s": "makeup-rivals",
+    "t": "Makeup Rivals",
+    "src": "pg"
+   },
+   {
+    "s": "turbo-islands",
+    "t": "Turbo Islands",
+    "src": "pg"
+   },
+   {
+    "s": "pirates-defense",
+    "t": "Pirates Defense",
+    "src": "pg"
+   },
+   {
+    "s": "valley-roar",
+    "t": "Valley Roar",
+    "src": "pg"
+   },
+   {
+    "s": "car-stunts-3d-mega-ramp-driving",
+    "t": "Car Stunts 3D: Mega Ramp Driving",
+    "src": "pg"
+   },
+   {
+    "s": "sky-havoc",
+    "t": "Sky Havoc",
+    "src": "pg"
+   },
+   {
+    "s": "tank-storm",
+    "t": "Tank Storm",
+    "src": "pg"
+   },
+   {
+    "s": "hookabooio",
+    "t": "Hookaboo.io",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
+ },
+ {
+  "date": "2026-12-05",
+  "pg": 3115,
+  "gm": 0,
+  "added": [
+   {
+    "s": "word-island",
+    "t": "Word island",
+    "src": "pg"
+   },
+   {
+    "s": "bolt-jam-3d-unscrew-puzzle",
+    "t": "Bolt Jam 3D: Unscrew Puzzle",
+    "src": "pg"
+   },
+   {
+    "s": "car-parking-master-3d",
+    "t": "Car Parking Master 3D ",
+    "src": "pg"
+   },
+   {
+    "s": "hexa-fall",
+    "t": "Hexa Fall",
+    "src": "pg"
+   },
+   {
+    "s": "bayside-stopover-tycoon",
+    "t": "Bayside Stopover Tycoon",
+    "src": "pg"
+   },
+   {
+    "s": "cat-post-color-block-puzzle",
+    "t": "Cat Post: Color Block Puzzle",
+    "src": "pg"
+   },
+   {
+    "s": "dummy-blast-armageddon",
+    "t": "Dummy Blast: Armageddon",
+    "src": "pg"
+   },
+   {
+    "s": "noob-ragdoll-and-sandbox",
+    "t": "Noob Ragdoll and Sandbox",
+    "src": "pg"
+   },
+   {
+    "s": "sushi-tower-tycoon",
+    "t": "Sushi Tower Tycoon",
+    "src": "pg"
+   }
+  ],
+  "removed": 1
+ },
+ {
+  "date": "2026-12-06",
+  "pg": 3115,
+  "gm": 100,
+  "added": [
+   {
+    "s": "my-dream-salon",
+    "t": "My Dream Salon",
+    "src": "gm"
+   },
+   {
+    "s": "dear-passengers-bus-simulator",
+    "t": "Dear Passengers Bus Simulator",
+    "src": "gm"
+   },
+   {
+    "s": "brainrot-fighting",
+    "t": "Brainrot Fighting",
+    "src": "gm"
+   },
+   {
+    "s": "shihab-world-run",
+    "t": "Shihab: World Run",
+    "src": "gm"
+   },
+   {
+    "s": "mimic-mart",
+    "t": "Mimic Mart",
+    "src": "gm"
+   },
+   {
+    "s": "the-barrow-march",
+    "t": "The Barrow March",
+    "src": "gm"
+   },
+   {
+    "s": "christmas-tree-decorating",
+    "t": "Christmas Tree Decorating",
+    "src": "gm"
+   },
+   {
+    "s": "santa-sleigh-racing",
+    "t": "Santa Sleigh Racing",
+    "src": "gm"
+   },
+   {
+    "s": "project-bomb-2",
+    "t": "Project Bomb 2",
+    "src": "gm"
+   },
+   {
+    "s": "1-obby-tsunami-runner",
+    "t": "+1 Obby Tsunami Runner",
+    "src": "gm"
+   },
+   {
+    "s": "lunar-scrub",
+    "t": "Lunar Scrub",
+    "src": "gm"
+   },
+   {
+    "s": "mirage-stop",
+    "t": "Mirage Stop",
+    "src": "gm"
+   },
+   {
+    "s": "smash-mania",
+    "t": "Smash Mania",
+    "src": "gm"
+   },
+   {
+    "s": "rampocalypse-mega-stunt",
+    "t": "Rampocalypse: Mega Stunt",
+    "src": "gm"
+   },
+   {
+    "s": "nijoaju-together-in-forest",
+    "t": "Nijoaju: Together in Forest",
+    "src": "gm"
+   },
+   {
+    "s": "bathroom-blitz",
+    "t": "Bathroom Blitz!",
+    "src": "gm"
+   },
+   {
+    "s": "toss-food-catch-animals",
+    "t": "Toss Food, Catch Animals",
+    "src": "gm"
+   },
+   {
+    "s": "blocky-car-descent",
+    "t": "Blocky Car Descent",
+    "src": "gm"
+   },
+   {
+    "s": "gravebound-the-last-watch",
+    "t": "Gravebound The Last Watch",
+    "src": "gm"
+   },
+   {
+    "s": "mow-it-all",
+    "t": "Mow It All",
+    "src": "gm"
+   },
+   {
+    "s": "night-line-3d",
+    "t": "Night Line 3D",
+    "src": "gm"
+   },
+   {
+    "s": "block-strategy-puzzles",
+    "t": "Block Strategy Puzzles",
+    "src": "gm"
+   },
+   {
+    "s": "sweet-match-puzzle",
+    "t": "Sweet Match Puzzle",
+    "src": "gm"
+   },
+   {
+    "s": "candy-combo-trail",
+    "t": "Candy Combo Trail",
+    "src": "gm"
+   },
+   {
+    "s": "piloto-runner",
+    "t": "Piloto runner",
+    "src": "gm"
+   },
+   {
+    "s": "highway-rush-car",
+    "t": "Highway Rush Car",
+    "src": "gm"
+   },
+   {
+    "s": "rescue-claus-3d",
+    "t": "Rescue Claus 3D",
+    "src": "gm"
+   },
+   {
+    "s": "roguetorque-pickup-ramp-rush",
+    "t": "RogueTorque: Pickup Ramp Rush",
+    "src": "gm"
+   },
+   {
+    "s": "scampurr",
+    "t": "Scampurr",
+    "src": "gm"
+   },
+   {
+    "s": "void-shroud",
+    "t": "Void Shroud",
+    "src": "gm"
+   },
+   {
+    "s": "twisted-blockcraft-vigilante",
+    "t": "Twisted BlockCraft Vigilante",
+    "src": "gm"
+   },
+   {
+    "s": "3d-mini-tennis",
+    "t": "3D Mini Tennis",
+    "src": "gm"
+   },
+   {
+    "s": "crazy-office-fight-punch-the-boss",
+    "t": "Crazy Office Fight: Punch the Boss",
+    "src": "gm"
+   },
+   {
+    "s": "rickshaw-rush-3d",
+    "t": "Rickshaw Rush 3D",
+    "src": "gm"
+   },
+   {
+    "s": "corsa-park-3d",
+    "t": "Corsa Park 3D",
+    "src": "gm"
+   },
+   {
+    "s": "unmatched-basketball",
+    "t": "Unmatched Basketball",
+    "src": "gm"
+   },
+   {
+    "s": "trap-castle-troll-platformer",
+    "t": "Trap Castle: Troll Platformer",
+    "src": "gm"
+   },
+   {
+    "s": "escape-from-zombies-game",
+    "t": "Escape from Zombies Game",
+    "src": "gm"
+   },
+   {
+    "s": "cat-sort-kitten-rescue",
+    "t": "Cat Sort: Kitten Rescue",
+    "src": "gm"
+   },
+   {
+    "s": "kingdom-tower-defense-3d",
+    "t": "Kingdom Tower Defense 3D",
+    "src": "gm"
+   },
+   {
+    "s": "tankpocalypse",
+    "t": "Tankpocalypse",
+    "src": "gm"
+   },
+   {
+    "s": "army-road-assault",
+    "t": "Army Road Assault",
+    "src": "gm"
+   },
+   {
+    "s": "sky-parkour-3d",
+    "t": "Sky Parkour 3D",
+    "src": "gm"
+   },
+   {
+    "s": "trail-clash",
+    "t": "Trail Clash",
+    "src": "gm"
+   },
+   {
+    "s": "sky-pedal",
+    "t": "Sky Pedal",
+    "src": "gm"
+   },
+   {
+    "s": "beatemup",
+    "t": "BEATEMUP",
+    "src": "gm"
+   },
+   {
+    "s": "pet-rescue-asmr",
+    "t": "Pet Rescue ASMR",
+    "src": "gm"
+   },
+   {
+    "s": "1-power-fps",
+    "t": "+1 Power FPS",
+    "src": "gm"
+   },
+   {
+    "s": "crazy-food",
+    "t": "Crazy Food",
+    "src": "gm"
+   },
+   {
+    "s": "supermarket-empire-tycoon",
+    "t": "Supermarket Empire Tycoon",
+    "src": "gm"
+   },
+   {
+    "s": "beastrise-mega-ramp",
+    "t": "BeastRise: Mega Ramp",
+    "src": "gm"
+   },
+   {
+    "s": "brainrot-backyard",
+    "t": "Brainrot Backyard",
+    "src": "gm"
+   },
+   {
+    "s": "suitcase-snap",
+    "t": "Suitcase Snap!",
+    "src": "gm"
+   },
+   {
+    "s": "kiwi-run",
+    "t": "Kiwi Run",
+    "src": "gm"
+   },
+   {
+    "s": "lurk",
+    "t": "Lurk",
+    "src": "gm"
+   },
+   {
+    "s": "urban-car-parking-simulator",
+    "t": "Urban Car Parking Simulator",
+    "src": "gm"
+   },
+   {
+    "s": "arm-yourself",
+    "t": "Arm Yourself",
+    "src": "gm"
+   },
+   {
+    "s": "midnight-house",
+    "t": "Midnight House",
+    "src": "gm"
+   },
+   {
+    "s": "sheriff-vs-alien",
+    "t": "SHERIFF VS ALIEN",
+    "src": "gm"
+   },
+   {
+    "s": "throw-a-seed",
+    "t": "Throw a Seed",
+    "src": "gm"
+   },
+   {
+    "s": "riftanvil-3d",
+    "t": "Riftanvil 3D",
+    "src": "gm"
+   },
+   {
+    "s": "67-blocks",
+    "t": "67 BLOCKS",
+    "src": "gm"
+   },
+   {
+    "s": "dig-deep-to-the-core",
+    "t": "Dig Deep to the Core",
+    "src": "gm"
+   },
+   {
+    "s": "thornvale",
+    "t": "Thornvale",
+    "src": "gm"
+   },
+   {
+    "s": "glow-rush-racing",
+    "t": "Glow Rush Racing",
+    "src": "gm"
+   },
+   {
+    "s": "slope-goal-3d",
+    "t": "Slope Goal 3D",
+    "src": "gm"
+   },
+   {
+    "s": "robot-sumo",
+    "t": "ROBOT SUMO",
+    "src": "gm"
+   },
+   {
+    "s": "extreme-airborne-stunts",
+    "t": "Extreme Airborne Stunts",
+    "src": "gm"
+   },
+   {
+    "s": "bumper-logic-dynamic-parking",
+    "t": "Bumper Logic: Dynamic Parking",
+    "src": "gm"
+   },
+   {
+    "s": "pocket-rumble",
+    "t": "Pocket Rumble",
+    "src": "gm"
+   },
+   {
+    "s": "race-rumble",
+    "t": "Race Rumble",
+    "src": "gm"
+   },
+   {
+    "s": "pebble-hop-ten-lakes",
+    "t": "Pebble Hop: Ten Lakes",
+    "src": "gm"
+   },
+   {
+    "s": "zarhold",
+    "t": "Zarhold",
+    "src": "gm"
+   },
+   {
+    "s": "hexa-blast-block-puzzle",
+    "t": "Hexa Blast: Block Puzzle",
+    "src": "gm"
+   },
+   {
+    "s": "obby-steal-a-pumpkin",
+    "t": "Obby: Steal a Pumpkin",
+    "src": "gm"
+   },
+   {
+    "s": "mini-boxing-2",
+    "t": "Mini Boxing 2",
+    "src": "gm"
+   },
+   {
+    "s": "once-upon-a-wardrobe",
+    "t": "Once Upon a Wardrobe",
+    "src": "gm"
+   },
+   {
+    "s": "parkvanta-3d",
+    "t": "ParkVanta 3D",
+    "src": "gm"
+   },
+   {
+    "s": "prototype-cityfall",
+    "t": "Prototype: Cityfall",
+    "src": "gm"
+   },
+   {
+    "s": "soccer-masters-euro-2027",
+    "t": "Soccer Masters Euro 2027",
+    "src": "gm"
+   },
+   {
+    "s": "sand-color-loop",
+    "t": "Sand Color Loop",
+    "src": "gm"
+   },
+   {
+    "s": "bloxy-santa-rush",
+    "t": "Bloxy Santa Rush",
+    "src": "gm"
+   },
+   {
+    "s": "colony-flow",
+    "t": "Colony Flow",
+    "src": "gm"
+   },
+   {
+    "s": "vice-coast-overdrive",
+    "t": "Vice Coast Overdrive",
+    "src": "gm"
+   },
+   {
+    "s": "drift-avenue",
+    "t": "Drift Avenue",
+    "src": "gm"
+   },
+   {
+    "s": "dig-to-earths-core",
+    "t": "Dig To Earths Core",
+    "src": "gm"
+   },
+   {
+    "s": "crestline",
+    "t": "CrestLine",
+    "src": "gm"
+   },
+   {
+    "s": "eggshot-3d",
+    "t": "EggShot 3D",
+    "src": "gm"
+   },
+   {
+    "s": "droppy-world",
+    "t": "Droppy World",
+    "src": "gm"
+   },
+   {
+    "s": "blockcraft-shooter-2027",
+    "t": "Blockcraft Shooter 2027",
+    "src": "gm"
+   },
+   {
+    "s": "undead-walking-2",
+    "t": "Undead Walking 2",
+    "src": "gm"
+   },
+   {
+    "s": "oops-milo",
+    "t": "Oops, Milo!",
+    "src": "gm"
+   },
+   {
+    "s": "postman-rush-mail-delivery",
+    "t": "Postman Rush: Mail Delivery",
+    "src": "gm"
+   },
+   {
+    "s": "bus-driver-legends",
+    "t": "Bus Driver Legends",
+    "src": "gm"
+   },
+   {
+    "s": "tokyo-extreme-battleground",
+    "t": "Tokyo Extreme Battleground",
+    "src": "gm"
+   },
+   {
+    "s": "number-jungle-math-game-for-kids",
+    "t": "Number Jungle Math game for kids",
+    "src": "gm"
+   },
+   {
+    "s": "forest-brawl",
+    "t": "Forest Brawl",
+    "src": "gm"
+   },
+   {
+    "s": "my-cute-panda-house",
+    "t": "My Cute Panda House",
+    "src": "gm"
+   },
+   {
+    "s": "toon-hero-superhero-game",
+    "t": "Toon Hero: Superhero Game",
+    "src": "gm"
+   },
+   {
+    "s": "frosty-boulder",
+    "t": "Frosty Boulder",
+    "src": "gm"
+   }
+  ],
+  "removed": 0
+ }
+]

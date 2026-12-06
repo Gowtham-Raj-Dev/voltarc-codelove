@@ -391,6 +391,22 @@ fs.mkdirSync(GENERATED_DIR, { recursive: true });
 fs.mkdirSync(PUBLIC_DATA_DIR, { recursive: true });
 
 fs.writeFileSync(path.join(PUBLIC_DATA_DIR, "games-index.json"), JSON.stringify(indexGames));
+
+// Catalog size + day-by-day new games for the admin dashboard (admin.codelove.in → Games). Public, no secrets.
+{
+  const histFile = path.join(ROOT, "catalog-history.json");
+  const history = fs.existsSync(histFile) ? JSON.parse(fs.readFileSync(histFile, "utf8")) : [];
+  fs.writeFileSync(
+    path.join(PUBLIC_DATA_DIR, "catalog-stats.json"),
+    JSON.stringify({
+      updated: new Date().toISOString(),
+      total: fullGames.length,
+      playgama: fullGames.filter((g) => g.source === "playgama").length,
+      gamemonetize: fullGames.filter((g) => g.source === "gamemonetize").length,
+      history: history.slice(-180),
+    })
+  );
+}
 fs.writeFileSync(path.join(GENERATED_DIR, "games-full.json"), JSON.stringify(fullGames));
 fs.writeFileSync(path.join(GENERATED_DIR, "catalog-meta.json"), JSON.stringify(meta));
 

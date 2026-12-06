@@ -14,6 +14,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { recordChange } from "./catalog-history.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const TARGET_FILE = path.join(ROOT, "gamemonetize.json");
@@ -228,6 +229,8 @@ async function main() {
 
   const payload = { source: "gamemonetize", limit: LIMIT, count: games.length, games };
   fs.writeFileSync(TARGET_FILE, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+  const fresh = games.slice(existing.length);
+  if (fresh.length) recordChange({ src: "gm", total: games.length, added: fresh.map((g) => ({ s: g.slug, t: g.title })) });
   console.log(
     `sync-gamemonetize: ${games.length} games (+${games.length - existing.length} new, ${skippedDupes} skipped as already in Playgama)`
   );

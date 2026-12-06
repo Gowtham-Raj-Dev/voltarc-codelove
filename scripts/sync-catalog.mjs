@@ -9,6 +9,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { recordChange } from "./catalog-history.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const TARGET_FILE = path.join(ROOT, "games.json");
@@ -187,6 +188,15 @@ async function main() {
   }
 
   fs.writeFileSync(TARGET_FILE, nextText, "utf8");
+  if (added.length || removed.length) {
+    const titleOf = new Map(hits.map((g) => [g.slug, g.title]));
+    recordChange({
+      src: "pg",
+      total: hits.length,
+      added: added.map((s) => ({ s, t: titleOf.get(s) || s })),
+      removed: removed.length,
+    });
+  }
   console.log(
     `sync-catalog: updated games.json (${hits.length} games, clid=${CLID}, +${added.length} new, -${removed.length} removed)`
   );
