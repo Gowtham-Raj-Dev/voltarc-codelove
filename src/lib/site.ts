@@ -48,6 +48,8 @@ export const CODELOVE_NETWORK = {
     { name: "Webly – Website Tools", url: "https://webly.codelove.in", desc: "Free website tools: analytics, SEO audit & site checks" },
     { name: "Minisites – Small Website", url: "https://minisites.codelove.in", desc: "Free small website builder" },
     { name: "Noise Remover", url: "https://noiseremover.codelove.in", desc: "Free AI noise remover & audio tools" },
+    { name: "Audio to Text", url: "https://audiototext.codelove.in", desc: "Free audio & video to text with timestamps: Tamil, Tanglish, English" },
+    { name: "Audio Translator", url: "https://audiotranslator.codelove.in", desc: "Free Tamil audio & video to English text, subtitles and voice" },
     { name: "CodeLove Apps", url: "https://apps.codelove.in", desc: "Free Android apps & games" },
     { name: "Gowtham Portfolio", url: "https://gowtham.codelove.in", desc: "Creative developer portfolio" },
   ],
