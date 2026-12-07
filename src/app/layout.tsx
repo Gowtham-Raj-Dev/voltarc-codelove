@@ -135,12 +135,12 @@ export default function RootLayout({
         {/* Google Analytics 4 (CodeLove network property) */}
         <script
           async
-          src="https://www.googletagmanager.com/gtag/js?id=G-65L0LB1CJT"
+          src="https://www.googletagmanager.com/gtag/js?id=G-BH4LSNBSZC"
         />
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-65L0LB1CJT');",
+              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BH4LSNBSZC');",
           }}
         />
         {/* CodeLove Analytics (admin.codelove.in) */}
