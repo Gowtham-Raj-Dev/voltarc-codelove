@@ -5815,5 +5815,33 @@
    }
   ],
   "removed": 0
+ },
+ {
+  "date": "2026-12-08",
+  "pg": 3119,
+  "gm": 1100,
+  "added": [
+   {
+    "s": "toy-cars-crazy-racing-3d",
+    "t": "Toy Cars: Crazy Racing 3D",
+    "src": "pg"
+   },
+   {
+    "s": "train-bridge-brain-puzzle",
+    "t": "Train Bridge - Brain Puzzle",
+    "src": "pg"
+   },
+   {
+    "s": "ricochet-rush",
+    "t": "Ricochet Rush",
+    "src": "pg"
+   },
+   {
+    "s": "squad-escape",
+    "t": "Squad Escape",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
  }
 ]
