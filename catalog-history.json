@@ -5843,5 +5843,38 @@
    }
   ],
   "removed": 0
+ },
+ {
+  "date": "2026-12-09",
+  "pg": 3122,
+  "gm": 1100,
+  "added": [
+   {
+    "s": "dont-splash-game",
+    "t": "Don't splash Game",
+    "src": "pg"
+   },
+   {
+    "s": "obby-cut-the-grass",
+    "t": "Obby Cut the Grass",
+    "src": "pg"
+   },
+   {
+    "s": "obby-football-manager",
+    "t": "Obby Football Manager",
+    "src": "pg"
+   },
+   {
+    "s": "snack-express",
+    "t": "Snack Express",
+    "src": "pg"
+   },
+   {
+    "s": "twinkle-tangle",
+    "t": "Twinkle Tangle",
+    "src": "pg"
+   }
+  ],
+  "removed": 2
  }
 ]
