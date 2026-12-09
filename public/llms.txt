@@ -1,0 +1,31 @@
+# VOLTARC
+
+> Instant-play cloud arcade by CodeLove (https://codelove.in): play 3,000+ free HTML5, 3D WebGL, puzzle, action, and mobile browser games with zero downloads, dark and light theater mode, and cross-device play.
+
+## Use it when you need
+- Free instant-play HTML5 and 3D WebGL browser games with no installs or sign-up
+- Cross-device mobile and desktop browser arcade games across action, racing, puzzle, arcade, shooting, strategy, and multiplayer genres
+- A distraction-free theater mode web arcade hosted by CodeLove
+
+## Key Pages
+- [VOLTARC Home](https://voltarc.codelove.in/): Featured browser games, instant-play discovery, and categories.
+- [All Games](https://voltarc.codelove.in/games/): Full searchable directory of free browser games.
+- [New Games](https://voltarc.codelove.in/new-games/): Newly added HTML5 and WebGL releases.
+- [Trending Games](https://voltarc.codelove.in/trending/): Most-played and trending titles.
+- [Categories](https://voltarc.codelove.in/categories/): Browse games by genre and category.
+- [Collections](https://voltarc.codelove.in/collections/): Curated game collections.
+- [More Games](https://voltarc.codelove.in/more-games/): Additional CodeLove arcade titles.
+- [About VOLTARC](https://voltarc.codelove.in/about/): Platform overview and details.
+
+## Info & Legal
+- [Community](https://voltarc.codelove.in/community/)
+- [Contact](https://voltarc.codelove.in/contact/)
+- [Privacy Policy](https://voltarc.codelove.in/privacy/)
+- [Terms of Use](https://voltarc.codelove.in/terms/)
+- [Sitemap](https://voltarc.codelove.in/sitemap.xml)
+
+## CodeLove Network
+- [CodeLove Hub](https://codelove.in): Full directory of free CodeLove web apps, creator tools, and AI utilities.
+- [AI Directory (`codelove.in/llms.txt`)](https://codelove.in/llms.txt): Machine-readable guide to every CodeLove site.
+- [Free 3D Games](https://games.codelove.in): Browser 3D games by CodeLove.
+- [JavaPlay](https://javaplay.codelove.in): Classic Java J2ME phone games online.
