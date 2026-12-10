@@ -5876,5 +5876,78 @@
    }
   ],
   "removed": 2
+ },
+ {
+  "date": "2026-12-10",
+  "pg": 3131,
+  "gm": 1100,
+  "added": [
+   {
+    "s": "bird-slinger",
+    "t": "Bird Slinger",
+    "src": "pg"
+   },
+   {
+    "s": "chess-leap",
+    "t": "Chess Leap",
+    "src": "pg"
+   },
+   {
+    "s": "gang-war-online-shooter",
+    "t": "Gang War: Online Shooter",
+    "src": "pg"
+   },
+   {
+    "s": "grwm-date-night",
+    "t": "#GRWM: Date Night",
+    "src": "pg"
+   },
+   {
+    "s": "idle-dig-gold",
+    "t": "Idle Dig Gold",
+    "src": "pg"
+   },
+   {
+    "s": "jackal-survival",
+    "t": "Jackal Survival",
+    "src": "pg"
+   },
+   {
+    "s": "jelly-drop",
+    "t": "Jelly Drop",
+    "src": "pg"
+   },
+   {
+    "s": "magic-siege-tower-defense",
+    "t": "Magic Siege: Tower Defense",
+    "src": "pg"
+   },
+   {
+    "s": "nuts-and-bolts-jam-screw-jam",
+    "t": "Nuts And Bolts Jam: Screw Jam",
+    "src": "pg"
+   },
+   {
+    "s": "rainbow-friends-survivors",
+    "t": "Rainbow Friends Survivors",
+    "src": "pg"
+   },
+   {
+    "s": "street-brawl-3d-beat-em-up-fighter",
+    "t": "Street Brawl 3D: Beat 'Em Up Fighter",
+    "src": "pg"
+   },
+   {
+    "s": "swing-hero-rope-fighter",
+    "t": "Swing Hero: Rope Fighter",
+    "src": "pg"
+   },
+   {
+    "s": "snow-bubble",
+    "t": "Snow Bubble",
+    "src": "pg"
+   }
+  ],
+  "removed": 4
  }
 ]
