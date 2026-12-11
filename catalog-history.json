@@ -5949,5 +5949,38 @@
    }
   ],
   "removed": 4
+ },
+ {
+  "date": "2026-12-11",
+  "pg": 3136,
+  "gm": 1100,
+  "added": [
+   {
+    "s": "highway-rush-overtake-racing",
+    "t": "Highway Rush: Overtake Racing",
+    "src": "pg"
+   },
+   {
+    "s": "neonova-neon-runner",
+    "t": "Neonova: Neon Runner",
+    "src": "pg"
+   },
+   {
+    "s": "obby-snipe-for-animals-online",
+    "t": "Obby: Snipe For Animals Online",
+    "src": "pg"
+   },
+   {
+    "s": "perfect-fishing-reel-catch",
+    "t": "Perfect Fishing: Reel Catch",
+    "src": "pg"
+   },
+   {
+    "s": "planet-sweepers",
+    "t": "Planet Sweepers",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
  }
 ]
