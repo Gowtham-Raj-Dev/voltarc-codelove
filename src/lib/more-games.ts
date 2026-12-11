@@ -1,5 +1,5 @@
-import { withBasePath } from "@/lib/site";
-import type { FullGameRecord, GameCardData } from "@/lib/types";
+import { SITE, withBasePath } from "@/lib/site";
+import type { FullGameRecord, GameCardData, GameSource } from "@/lib/types";
 
 /**
  * The full GameMonetize catalog (scripts/sync-gamemonetize.mjs → public/data/more/*.json).
@@ -17,6 +17,26 @@ export interface MoreCatalog {
 export const gmThumb = (hash: string) => `https://img.gamemonetize.com/${hash}/512x384.jpg`;
 export const gmSquare = (hash: string) => `https://img.gamemonetize.com/${hash}/512x512.jpg`;
 export const gmPlayUrl = (hash: string) => `https://html5.gamemonetize.co/${hash}/`;
+
+/**
+ * Append ?gamedomain=voltarc.codelove.in to GameMonetize embeds on live hosts so
+ * GameMonetize's SDK attributes plays and ads even if a browser strips Referer.
+ */
+export function resolveGameEmbedUrl(source: GameSource | undefined, gameURL: string): string {
+  if (source !== "gamemonetize" && !/gamemonetize\.co/i.test(gameURL)) return gameURL;
+  if (typeof window !== "undefined" && /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) {
+    return gameURL;
+  }
+  try {
+    const parsed = new URL(gameURL);
+    if (!parsed.searchParams.has("gamedomain")) {
+      parsed.searchParams.set("gamedomain", SITE.domainName);
+    }
+    return parsed.toString();
+  } catch {
+    return gameURL;
+  }
+}
 
 /** Games with their own page link there; the rest open on the shared player. */
 export const moreHref = (row: MoreRow) => (row[4] ? `/game/${row[4]}/` : `/play/?g=${row[0]}`);

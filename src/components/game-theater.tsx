@@ -24,6 +24,7 @@ import {
 import { GameCarousel } from "@/components/game-carousel";
 import { normalizeGameAllow, unlockBrowserAudio } from "@/lib/audio";
 import { formatSlugLabel, parseDescriptionParagraphs } from "@/lib/catalog";
+import { resolveGameEmbedUrl } from "@/lib/more-games";
 import { useFavorites, useRecentlyPlayed } from "@/lib/storage";
 import type { FullGameRecord, GameCardData } from "@/lib/types";
 
@@ -52,6 +53,10 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
   const favored = isFavorite(game.slug);
 
   const normalizedAllow = useMemo(() => normalizeGameAllow(game.allow), [game.allow]);
+  const embedSrc = useMemo(
+    () => (isPlaying ? resolveGameEmbedUrl(game.source, game.gameURL) : ""),
+    [isPlaying, game.source, game.gameURL]
+  );
 
   const descriptionBlocks = useMemo(
     () => parseDescriptionParagraphs(game.description || game.shortDesc),
@@ -267,7 +272,7 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
                 <iframe
                   ref={iframeRef}
                   key={`${game.slug}-${sessionKey}`}
-                  src={game.gameURL}
+                  src={embedSrc}
                   title={game.title}
                   allow={normalizedAllow}
                   allowFullScreen

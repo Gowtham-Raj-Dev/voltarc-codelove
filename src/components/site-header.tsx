@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ChevronDown,
   Compass,
   Flame,
   Gamepad2,
@@ -26,14 +27,24 @@ import { useFavorites, useRecentSearches, useRecentlyPlayed } from "@/lib/storag
 import { useGameIndex } from "@/lib/use-game-index";
 import type { GameCardData } from "@/lib/types";
 
-const NAV_LINKS = [
-  { href: "/", label: "Discover", icon: Compass, wide: false },
-  { href: "/categories/", label: "Categories", icon: Grid2x2, wide: false },
-  { href: "/new-games/", label: "New Games", icon: Sparkles, wide: false },
-  { href: "/trending/", label: "Trending", icon: Flame, wide: true },
-  { href: "/collections/", label: "Collections", icon: Layers, wide: true },
-  { href: "/more-games/", label: "More Games", icon: Gamepad2, wide: false },
-  { href: "/community/", label: "Community", icon: Sparkles, wide: true },
+const PRIMARY_NAV_LINKS = [
+  { href: "/", label: "Discover", icon: Compass },
+  { href: "/categories/", label: "Categories", icon: Grid2x2 },
+  { href: "/new-games/", label: "New Games", icon: Sparkles },
+  { href: "/trending/", label: "Trending", icon: Flame },
+  { href: "/more-games/", label: "More Games", icon: Gamepad2 },
+] as const;
+
+const MORE_NAV_LINKS = [
+  { href: "/collections/", label: "Collections", icon: Layers },
+  { href: "/community/", label: "Community", icon: Sparkles },
+  { href: "/games/", label: "All Games", icon: Search },
+] as const;
+
+const ALL_NAV_LINKS = [
+  ...PRIMARY_NAV_LINKS.slice(0, 4),
+  ...MORE_NAV_LINKS.slice(0, 2),
+  PRIMARY_NAV_LINKS[4],
 ] as const;
 
 function normalizeRoute(path: string) {
@@ -49,9 +60,11 @@ export function SiteHeader() {
   const { recentSearches, addSearch, clearSearches } = useRecentSearches();
 
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const moreRef = useRef<HTMLDivElement>(null);
 
   const { games: indexGames, loading: loadingIndex } = useGameIndex(searchOpen);
 
@@ -60,6 +73,17 @@ export function SiteHeader() {
     const timer = window.setTimeout(() => searchInputRef.current?.focus(), 60);
     return () => window.clearTimeout(timer);
   }, [searchOpen]);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [moreOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -76,6 +100,7 @@ export function SiteHeader() {
       } else if (e.key === "Escape") {
         setSearchOpen(false);
         setMobileOpen(false);
+        setMoreOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -126,42 +151,83 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-header backdrop-blur-md transition-colors">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex shrink-0 items-center">
             <BrandLogo />
           </div>
 
-          <nav className="hidden lg:flex items-center gap-1 rounded-full border border-line bg-surface p-1">
-            {NAV_LINKS.map((item) => {
-              const Icon = item.icon;
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 rounded-full border border-line bg-surface/90 p-1">
+            {PRIMARY_NAV_LINKS.map((item) => {
               const isActive =
                 item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`${item.wide ? "hidden xl:inline-flex" : "inline-flex"} items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition-all duration-200 2xl:px-3.5 ${isActive
+                  className={`inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-200 ${isActive
                     ? "bg-elevated text-ink shadow-[inset_0_0_0_1px_rgba(255,30,66,0.45)]"
                     : "text-ink-2 hover:text-ink hover:bg-elevated/60"
                     }`}
                 >
-                  <Icon className={`hidden h-3.5 w-3.5 2xl:inline ${isActive ? "text-[#FF1E42]" : "text-ink-3"}`} />
                   {item.label}
                 </Link>
               );
             })}
+
+            <div ref={moreRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setMoreOpen((v) => !v)}
+                aria-expanded={moreOpen}
+                aria-haspopup="menu"
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition-all duration-200 ${MORE_NAV_LINKS.some((m) => pathname.startsWith(m.href)) || moreOpen
+                  ? "bg-elevated text-ink shadow-[inset_0_0_0_1px_rgba(255,30,66,0.45)]"
+                  : "text-ink-2 hover:text-ink hover:bg-elevated/60"
+                  }`}
+              >
+                More
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${moreOpen ? "rotate-180" : ""}`} />
+              </button>
+
+              {moreOpen && (
+                <div
+                  role="menu"
+                  className="hero-elevation absolute right-0 top-full mt-2 w-48 overflow-hidden rounded-2xl border border-line-strong bg-surface p-1.5"
+                >
+                  {MORE_NAV_LINKS.map((item) => {
+                    const Icon = item.icon;
+                    const isActive = pathname.startsWith(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        role="menuitem"
+                        href={item.href}
+                        onClick={() => setMoreOpen(false)}
+                        className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors ${isActive
+                          ? "bg-[#FF1E42]/12 text-[#FF1E42]"
+                          : "text-ink-2 hover:bg-elevated hover:text-ink"
+                          }`}
+                      >
+                        <Icon className={`h-4 w-4 ${isActive ? "text-[#FF1E42]" : "text-ink-3"}`} />
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search games"
-              className="group inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface px-3 text-sm text-ink-2 transition-colors hover:border-[#FF1E42]/50 hover:text-ink"
+              className="group inline-flex h-9 w-9 sm:w-auto items-center justify-center sm:justify-start gap-2 rounded-full border border-line bg-surface sm:px-3.5 text-sm text-ink-2 transition-colors hover:border-[#FF1E42]/50 hover:text-ink"
             >
               <Search className="h-4 w-4 text-ink-3 group-hover:text-[#FF1E42] transition-colors" />
               <span className="hidden sm:inline text-xs text-ink-2 group-hover:text-ink">
-                Search {CATALOG_META.totalGames.toLocaleString()}…
+                Search
               </span>
               <kbd className="hidden xl:inline-flex items-center rounded bg-elevated px-1.5 py-0.5 font-mono-tech text-[10px] font-medium text-ink-3">
                 /
@@ -174,7 +240,7 @@ export function SiteHeader() {
               href="/recently-played/"
               aria-label="Recently Played"
               title="Recently Played"
-              className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${pathname === "/recently-played/"
+              className={`relative hidden md:inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${pathname === "/recently-played/"
                 ? "border-[#FF1E42]/60 bg-[#FF1E42]/15 text-[#FF1E42]"
                 : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink"
                 }`}
@@ -189,7 +255,7 @@ export function SiteHeader() {
               href="/favorites/"
               aria-label={`Favorites (${favCount})`}
               title="Favorites"
-              className={`relative inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5 transition-colors ${pathname === "/favorites/"
+              className={`relative hidden sm:inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5 transition-colors ${pathname === "/favorites/"
                 ? "border-[#FF1E42]/60 bg-[#FF1E42]/15 text-[#FF1E42]"
                 : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink"
                 }`}
@@ -228,7 +294,7 @@ export function SiteHeader() {
               className="overflow-hidden border-t border-line bg-surface lg:hidden"
             >
               <div className="space-y-1 px-4 py-4">
-                {NAV_LINKS.map((item) => {
+                {ALL_NAV_LINKS.map((item) => {
                   const Icon = item.icon;
                   const isActive =
                     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -247,6 +313,26 @@ export function SiteHeader() {
                     </Link>
                   );
                 })}
+
+                <div className="grid grid-cols-2 gap-2 pt-2">
+                  <Link
+                    href="/recently-played/"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-elevated px-3 py-2 text-xs font-medium text-ink"
+                  >
+                    <History className="h-3.5 w-3.5 text-[#FF1E42]" />
+                    Recent{recentCount > 0 ? ` (${recentCount})` : ""}
+                  </Link>
+                  <Link
+                    href="/favorites/"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-elevated px-3 py-2 text-xs font-medium text-ink"
+                  >
+                    <Heart className={`h-3.5 w-3.5 ${favCount > 0 ? "fill-[#FF1E42] text-[#FF1E42]" : "text-[#FF1E42]"}`} />
+                    Favorites ({favCount})
+                  </Link>
+                </div>
+
                 <div className="pt-2 flex flex-wrap gap-2">
                   <Link
                     href="/games/"
