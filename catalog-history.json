@@ -5982,5 +5982,53 @@
    }
   ],
   "removed": 0
+ },
+ {
+  "date": "2026-12-12",
+  "pg": 3144,
+  "gm": 1100,
+  "added": [
+   {
+    "s": "bird-sort-color-jam",
+    "t": "Bird Sort: Color Jam",
+    "src": "pg"
+   },
+   {
+    "s": "color-streak-puzzle",
+    "t": "Color Streak Puzzle",
+    "src": "pg"
+   },
+   {
+    "s": "cosmic-grow",
+    "t": "Cosmic Grow",
+    "src": "pg"
+   },
+   {
+    "s": "merge-arsenal-horde-rush",
+    "t": "Merge Arsenal: Horde Rush",
+    "src": "pg"
+   },
+   {
+    "s": "obby-defence",
+    "t": "Obby Defence!",
+    "src": "pg"
+   },
+   {
+    "s": "rustle-and-click-asmr",
+    "t": "Rustle and Click: ASMR",
+    "src": "pg"
+   },
+   {
+    "s": "thief-master--steal-games",
+    "t": "Thief Master - Steal Games",
+    "src": "pg"
+   },
+   {
+    "s": "volleylat-3d-volleyball-online",
+    "t": "Volleylat: 3D Volleyball Online",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
  }
 ]
