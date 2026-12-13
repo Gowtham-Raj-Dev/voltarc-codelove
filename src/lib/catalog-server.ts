@@ -67,5 +67,5 @@ export function getSimilarGames(target: FullGameRecord, limit = 12): GameCardDat
   }
 
   scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, limit).map((s) => toCardData(s.game));
+  return scored.slice(0, limit).map((s) => ({ ...toCardData(s.game), shortDesc: "" }));
 }

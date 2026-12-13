@@ -21,8 +21,10 @@ const rootIndexFile = path.join(OUT, "__next._index.txt");
 const layoutKey = (buf) => buf.toString("utf8").replace(/"h":\d+/g, '"h":0');
 const rootIndex = fs.existsSync(rootIndexFile) ? layoutKey(fs.readFileSync(rootIndexFile)) : null;
 const GAME_DIR = path.join(OUT, "game");
+const CAT_DIR = path.join(OUT, "category");
 let removed = 0;
 let freed = 0;
+let kept = 0;
 
 function drop(file) {
   freed += fs.statSync(file).size;
@@ -37,21 +39,13 @@ function walk(dir) {
       walk(full);
       continue;
     }
-    if (dir === OUT) continue;
-    if (entry.name === "__next._full.txt") drop(full);
-    else if (entry.name === "__next._index.txt" && rootIndex && layoutKey(fs.readFileSync(full)) === rootIndex) drop(full);
-    else if (entry.name === "index.txt" && path.dirname(dir) === GAME_DIR) drop(full);
+    if (dir !== OUT && entry.name === "__next._full.txt") drop(full);
+    else if (dir !== OUT && entry.name === "__next._index.txt" && rootIndex && layoutKey(fs.readFileSync(full)) === rootIndex) drop(full);
+    else if (dir !== OUT && entry.name.endsWith(".txt") && (path.dirname(dir) === GAME_DIR || path.dirname(dir) === CAT_DIR)) drop(full);
+    else if (entry.isFile()) kept += fs.statSync(full).size;
   }
-}
-
-function size(dir) {
-  let total = 0;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true, recursive: true })) {
-    if (entry.isFile()) total += fs.statSync(path.join(entry.parentPath, entry.name)).size;
-  }
-  return total;
 }
 
 walk(OUT);
 const mb = (n) => (n / 1024 / 1024).toFixed(1);
-console.log(`trim-export: removed ${removed} unused router files (${mb(freed)} MB); out/ is now ${mb(size(OUT))} MB`);
+console.log(`trim-export: removed ${removed} unused router files (${mb(freed)} MB); out/ is now ${mb(kept)} MB`);

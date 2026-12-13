@@ -4,22 +4,38 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowDownAZ, Clock, Flame, Play, Search, Smartphone } from "lucide-react";
 import { GameCard } from "@/components/game-card";
+import { useGameIndex } from "@/lib/use-game-index";
 import type { GameCardData, GenreMeta } from "@/lib/types";
 
 interface CategoryViewProps {
   genre: GenreMeta;
-  games: GameCardData[];
+  initialGames: GameCardData[];
+  totalCount: number;
+  mobileCount: number;
   relatedGenres: GenreMeta[];
 }
 
-export function CategoryView({ genre, games, relatedGenres }: CategoryViewProps) {
+export function CategoryView({ genre, initialGames, totalCount, mobileCount, relatedGenres }: CategoryViewProps) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"popular" | "az" | "newest">("popular");
   const [mobileOnly, setMobileOnly] = useState(false);
   const [orientation, setOrientation] = useState<"all" | "horizontal" | "vertical">("all");
   const [limit, setLimit] = useState(40);
 
-  const featuredGame = games[0];
+  const needsFull =
+    Boolean(query.trim()) ||
+    mobileOnly ||
+    orientation !== "all" ||
+    sort !== "popular" ||
+    limit > initialGames.length;
+  const { games: indexGames, loading: loadingFull } = useGameIndex(needsFull);
+
+  const games = useMemo(() => {
+    if (!indexGames) return initialGames;
+    return indexGames.filter((g) => g.genres.includes(genre.slug));
+  }, [indexGames, genre.slug, initialGames]);
+
+  const featuredGame = initialGames[0];
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -72,14 +88,14 @@ export function CategoryView({ genre, games, relatedGenres }: CategoryViewProps)
               {genre.label} Games
             </h1>
             <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-neutral-300">
-              Play {games.length.toLocaleString()} free {genre.label.toLowerCase()} games directly in your browser. Instant HTML5 &amp; WebGL gameplay with zero downloads across desktop and mobile.
+              Play {totalCount.toLocaleString()} free {genre.label.toLowerCase()} games directly in your browser. Instant HTML5 &amp; WebGL gameplay with zero downloads across desktop and mobile.
             </p>
             <div className="flex flex-wrap items-center gap-2 font-mono-tech text-xs">
               <span className="rounded-full border border-[#FF1E42]/45 bg-[#FF1E42]/20 px-3 py-1 font-semibold text-rose-100">
-                {games.length.toLocaleString()} Titles
+                {totalCount.toLocaleString()} Titles
               </span>
               <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-neutral-200">
-                {games.filter((g) => g.mobile).length.toLocaleString()} Mobile Ready
+                {mobileCount.toLocaleString()} Mobile Ready
               </span>
             </div>
           </div>
@@ -202,14 +218,16 @@ export function CategoryView({ genre, games, relatedGenres }: CategoryViewProps)
             ))}
           </div>
 
-          {limit < filtered.length && (
+          {(limit < filtered.length || (!indexGames && totalCount > initialGames.length)) && (
             <div className="flex justify-center">
               <button
                 type="button"
                 onClick={() => setLimit((n) => n + 40)}
                 className="rounded-full border border-line-strong bg-surface px-6 py-2.5 text-sm font-semibold text-ink hover:border-[#FF1E42]/60"
               >
-                Show more ({filtered.length - limit} remaining)
+                {loadingFull
+                  ? "Loading catalog…"
+                  : `Show more (${Math.max(0, (indexGames ? filtered.length : totalCount) - visible.length).toLocaleString()} remaining)`}
               </button>
             </div>
           )}

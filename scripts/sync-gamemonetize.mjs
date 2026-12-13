@@ -31,8 +31,12 @@ const PLAYGAMA_FILE = path.join(ROOT, "games.json");
 // feed.php ignores the order and rate-limits paging.
 const FEED =
   "https://rss.gamemonetize.com/rssfeed.php?format=json&category=All&type=html5&popularity=mostplayed&company=All&amount=60000";
-const LIMIT = Math.max(1, Number(process.env.GM_LIMIT || 1100));
-const MIN_DESC = 60; // a static page needs some real text
+const FEED_TOP =
+  "https://rss.gamemonetize.com/rssfeed.php?format=json&category=All&type=html5&popularity=mostplayed&company=All&amount=4000";
+const FEED_NEWEST =
+  "https://rss.gamemonetize.com/rssfeed.php?format=json&category=All&type=html5&popularity=newest&company=All&amount=1500";
+const LIMIT = Math.max(1, Number(process.env.GM_LIMIT || 6900));
+const MIN_DESC = 50; // a static page needs some real text
 const SOFT_MODE = process.argv.includes("--soft");
 
 /** Brand names of other companies' games, films and athletes: such titles are unofficial knock-offs. */
@@ -153,26 +157,102 @@ function readExisting() {
   }
 }
 
-async function fetchFeed(attempt = 1) {
+async function fetchJsonFeed(url, timeoutMs, label) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 9 * 60_000);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(FEED, {
+    const res = await fetch(url, {
       signal: controller.signal,
       headers: { Accept: "application/json", "User-Agent": "VOLTARC-Catalog-Sync/2.0" },
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) throw new Error(`${label} HTTP ${res.status}`);
     const data = await res.json();
-    if (!Array.isArray(data) || data.length < 1000) throw new Error(`feed returned ${data?.length ?? 0} games`);
+    if (!Array.isArray(data) || data.length < 100) throw new Error(`${label} returned ${data?.length ?? 0} games`);
     return data;
-  } catch (err) {
-    if (attempt >= 3) throw err;
-    console.warn(`sync-gamemonetize: feed attempt ${attempt} failed (${err.message}), retrying`);
-    await new Promise((r) => setTimeout(r, 5000 * attempt));
-    return fetchFeed(attempt + 1);
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function fetchFeed() {
+  let newest = [];
+  try {
+    newest = await fetchJsonFeed(FEED_NEWEST, 30_000, "newest");
+  } catch (err) {
+    console.warn(`sync-gamemonetize: newest feed skipped (${err.message})`);
+    const cachedNewest = path.join(process.env.TEMP || "/tmp", "gm_newest.json");
+    if (fs.existsSync(cachedNewest)) {
+      try {
+        newest = JSON.parse(fs.readFileSync(cachedNewest, "utf8"));
+        console.log(`sync-gamemonetize: loaded ${newest.length} cached newest games`);
+      } catch { /* ignore */ }
+    }
+  }
+
+  let popular = [];
+  let isFullFeed = false;
+  try {
+    popular = await fetchJsonFeed(FEED, 60_000, "mostplayed-full");
+    isFullFeed = popular.length >= 10000;
+  } catch (err) {
+    console.warn(`sync-gamemonetize: full feed slow/failed (${err.message}), trying top-4k feed`);
+    try {
+      popular = await fetchJsonFeed(FEED_TOP, 35_000, "mostplayed-top");
+    } catch (err2) {
+      console.warn(`sync-gamemonetize: top-4k feed skipped (${err2.message}), falling back to cached 36k catalog`);
+    }
+  }
+
+  if (!popular.length && !newest.length && !fs.existsSync(CATALOG_FILE)) {
+    throw new Error("All GameMonetize feeds failed and no local gamemonetize-catalog.json exists");
+  }
+
+  // Merge newest + mostplayed uniquely by hash (mostplayed order kept as base; fresh newest appended to pool)
+  const merged = [];
+  const seenHash = new Set();
+  for (const g of popular) {
+    const h = hashOf(g?.url);
+    if (!h || seenHash.has(h)) continue;
+    seenHash.add(h);
+    merged.push(g);
+  }
+  for (const g of newest) {
+    const h = hashOf(g?.url);
+    if (!h || seenHash.has(h)) continue;
+    seenHash.add(h);
+    merged.push(g);
+  }
+  return { feed: merged, newest, isFullFeed };
+}
+
+function catalogFallbackHit(hash, title, catName, vertical, rank, slug) {
+  const cleanCat = decodeEntities(catName) || "Arcade";
+  const catSlug = CATEGORY_GENRE[slugify(cleanCat)] || "arcade";
+  const modeDesc = vertical ? "portrait mobile & desktop browser" : "widescreen desktop, Chromebook & mobile browser";
+  return {
+    source: "gamemonetize",
+    id: `gm-c${hash.slice(0, 12)}`,
+    gmId: `c${hash.slice(0, 12)}`,
+    gmRank: rank,
+    slug,
+    title,
+    description: `Play ${title} online for free in your ${modeDesc}. As an instant-play ${cleanCat.toLowerCase()} game, ${title} loads directly in your tab with zero downloads, no login required, and smooth HTML5 controls.`,
+    howToPlayText: vertical
+      ? `Tap Play Now to launch ${title}. Use touch controls on Android/iOS or your mouse and keyboard on desktop to master ${cleanCat.toLowerCase()} challenges.`
+      : `Click Play Now to start ${title}. Use keyboard arrows/WASD or mouse controls on desktop and touch controls on mobile devices.`,
+    gameURL: `https://html5.gamemonetize.co/${hash}/`,
+    playgamaGameUrl: "",
+    genres: [catSlug],
+    tags: [slugify(cleanCat)].filter(Boolean),
+    images: [`https://img.gamemonetize.com/${hash}/512x384.jpg`, `https://img.gamemonetize.com/${hash}/512x512.jpg`],
+    videos: [],
+    mobileReady: ["For Desktop", "For Android", "For IOS"],
+    gender: [],
+    inGamePurchases: "No",
+    supportedLanguages: ["en"],
+    screenOrientation: { horizontal: !vertical, vertical },
+    embed: `<iframe src='https://html5.gamemonetize.co/${hash}/' allow='${ALLOW}' frameborder='0' width='${vertical ? 450 : 800}' height='${vertical ? 800 : 450}'></iframe>`,
+  };
 }
 
 function toHit(g, slug, rank) {
@@ -216,7 +296,7 @@ function toHit(g, slug, rank) {
 }
 
 async function main() {
-  const feed = await fetchFeed();
+  const { feed, newest, isFullFeed } = await fetchFeed();
   const playgama = readPlaygama();
   const existing = readExisting();
 
@@ -236,23 +316,71 @@ async function main() {
   const games = [...existing];
   let skippedDupes = 0, skippedBrand = 0, skippedThin = 0;
 
-  for (let i = 0; i < feed.length && games.length < LIMIT; i++) {
-    const g = feed[i];
+  const tryAddGame = (g, rank) => {
     const hash = hashOf(g?.url);
-    if (!hash || !g?.title || haveHashes.has(hash)) continue;
+    if (!hash || !g?.title || haveHashes.has(hash)) return false;
     const title = decodeEntities(g.title);
     const tk = titleKey(title);
-    if (!tk) continue;
-    if (haveTitles.has(tk)) { skippedDupes++; continue; }
-    if (BLOCKED_TITLE.test(title)) { skippedBrand++; continue; }
-    if (decodeEntities(g.description).length < MIN_DESC) { skippedThin++; continue; }
+    if (!tk) return false;
+    if (haveTitles.has(tk)) { skippedDupes++; return false; }
+    if (BLOCKED_TITLE.test(title)) { skippedBrand++; return false; }
+    if (decodeEntities(g.description).length < MIN_DESC) { skippedThin++; return false; }
     let slug = slugify(title) || `game-${g.id}`;
     if (usedSlugs.has(slug)) slug = `${slug}-gm`;
     if (usedSlugs.has(slug)) slug = `${slug}-${g.id}`;
     usedSlugs.add(slug);
     haveHashes.add(hash);
     haveTitles.add(tk);
-    games.push(toHit(g, slug, i));
+    games.push(toHit(g, slug, rank));
+    return true;
+  };
+
+  // Upgrade previously catalog-synthesized records if the live feed now provides official descriptions
+  const feedByHash = new Map();
+  for (const g of feed) {
+    const h = hashOf(g?.url);
+    if (h && !feedByHash.has(h)) feedByHash.set(h, g);
+  }
+  for (let i = 0; i < games.length; i++) {
+    if (String(games[i].id || "").startsWith("gm-c")) {
+      const liveG = feedByHash.get(hashOf(games[i].gameURL));
+      if (liveG && decodeEntities(liveG.description).length >= MIN_DESC) {
+        games[i] = toHit(liveG, games[i].slug, games[i].gmRank);
+      }
+    }
+  }
+
+  // Reserve up to 250 slots per expansion for newest low-competition releases, then fill remaining with most-played
+  const newestBudget = Math.min(games.length + 250, LIMIT);
+  for (let i = 0; i < newest.length && games.length < newestBudget; i++) {
+    tryAddGame(newest[i], i);
+  }
+  for (let i = 0; i < feed.length && games.length < LIMIT; i++) {
+    tryAddGame(feed[i], i);
+  }
+
+  // If still below LIMIT (e.g. live feed throttled), promote highest-ranked clean games from gamemonetize-catalog.json
+  if (games.length < LIMIT && fs.existsSync(CATALOG_FILE)) {
+    try {
+      const prevCat = JSON.parse(fs.readFileSync(CATALOG_FILE, "utf8"));
+      const prevCats = Array.isArray(prevCat?.cats) ? prevCat.cats : [];
+      const prevRows = Array.isArray(prevCat?.games) ? prevCat.games : [];
+      for (let i = 0; i < prevRows.length && games.length < LIMIT; i++) {
+        const [hash, titleRaw, catIdx, orient] = prevRows[i];
+        const title = decodeEntities(titleRaw);
+        const tk = titleKey(title);
+        if (!hash || !title || !tk || haveHashes.has(hash)) continue;
+        if (haveTitles.has(tk)) { skippedDupes++; continue; }
+        if (BLOCKED_TITLE.test(title)) { skippedBrand++; continue; }
+        let slug = slugify(title) || `game-${hash.slice(0, 8)}`;
+        if (usedSlugs.has(slug)) slug = `${slug}-gm`;
+        if (usedSlugs.has(slug)) slug = `${slug}-${hash.slice(0, 6)}`;
+        usedSlugs.add(slug);
+        haveHashes.add(hash);
+        haveTitles.add(tk);
+        games.push(catalogFallbackHit(hash, title, prevCats[catIdx] || "Arcade", orient === "v", i, slug));
+      }
+    } catch { /* ignore */ }
   }
 
   fs.writeFileSync(
@@ -263,29 +391,39 @@ async function main() {
   const fresh = games.slice(existing.length);
   if (fresh.length) recordChange({ src: "gm", total: games.length, added: fresh.map((g) => ({ s: g.slug, t: g.title })) });
 
-  // --- 2. Full catalog (every playable game, most played first) ---
+  // --- 2. Full catalog (preserve existing 36k+ rows when only partial feed was reachable, prepend newest) ---
   const slugByHash = new Map(games.map((g) => [hashOf(g.gameURL), g.slug]));
   const cats = [];
   const catIndex = new Map();
   const list = [];
   const seen = new Set();
   let catalogBrand = 0;
-  for (const g of feed) {
-    const hash = hashOf(g?.url);
-    if (!hash || !g?.title || seen.has(hash)) continue;
+  const pushRow = (hash, title, catName, vertical) => {
+    if (!hash || !title || seen.has(hash)) return;
     seen.add(hash);
-    const title = decodeEntities(g.title);
     const slug = slugByHash.get(hash);
     if (!slug) {
-      if (playgama.titles.has(titleKey(title))) continue;
-      if (BLOCKED_TITLE.test(title)) { catalogBrand++; continue; }
+      if (playgama.titles.has(titleKey(title))) return;
+      if (BLOCKED_TITLE.test(title)) { catalogBrand++; return; }
     }
-    const cat = decodeEntities(g.category) || "Arcade";
+    const cat = decodeEntities(catName) || "Arcade";
     if (!catIndex.has(cat)) { catIndex.set(cat, cats.length); cats.push(cat); }
-    const vertical = (Number(g.height) || 0) > (Number(g.width) || 0);
     const row = [hash, title, catIndex.get(cat), vertical ? "v" : "h"];
     if (slug) row.push(slug);
     list.push(row);
+  };
+
+  for (const g of feed) {
+    pushRow(hashOf(g?.url), decodeEntities(g?.title), g?.category, (Number(g?.height) || 0) > (Number(g?.width) || 0));
+  }
+  if (!isFullFeed && fs.existsSync(CATALOG_FILE)) {
+    try {
+      const prevCat = JSON.parse(fs.readFileSync(CATALOG_FILE, "utf8"));
+      const prevCats = Array.isArray(prevCat?.cats) ? prevCat.cats : [];
+      for (const row of prevCat?.games || []) {
+        pushRow(row[0], row[1], prevCats[row[2]] || "Arcade", row[3] === "v");
+      }
+    } catch { /* ignore */ }
   }
   fs.writeFileSync(
     CATALOG_FILE,

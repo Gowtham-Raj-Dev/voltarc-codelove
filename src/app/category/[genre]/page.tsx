@@ -95,7 +95,13 @@ export default async function CategoryPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <CategoryView genre={genre} games={games} relatedGenres={relatedGenres} />
+      <CategoryView
+        genre={genre}
+        initialGames={games.slice(0, 48)}
+        totalCount={games.length}
+        mobileCount={games.filter((g) => g.mobile).length}
+        relatedGenres={relatedGenres}
+      />
     </>
   );
 }

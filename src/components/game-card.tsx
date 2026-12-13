@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Heart, Monitor, Play, Smartphone } from "lucide-react";
+import { Heart, Play } from "lucide-react";
 import { formatSlugLabel } from "@/lib/catalog";
 import { useFavorites } from "@/lib/storage";
 import type { GameCardData } from "@/lib/types";
@@ -36,11 +35,7 @@ export function GameCard({
     : game.preview || game.icon;
 
   return (
-    <motion.div
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.22, ease: "easeOut" }}
-      className="group card-elevation relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-[#FF1E42]/55"
-    >
+    <div className="group card-elevation relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#FF1E42]/55">
       {/* Media Container (always dark framed behind artwork) */}
       <div
         className={`relative w-full overflow-hidden bg-black ${
@@ -97,21 +92,18 @@ export function GameCard({
 
         {/* Top-Right Interactive Favorite Button (games on the shared /play/ page are not kept in favorites) */}
         {!game.href && (
-        <motion.button
+        <button
           type="button"
-          whileTap={{ scale: 0.8 }}
-          animate={favored ? { scale: [1, 1.2, 1] } : { scale: 1 }}
-          transition={{ duration: 0.25 }}
           onClick={() => toggleFavorite(game.slug)}
           aria-label={favored ? `Remove ${game.title} from favorites` : `Add ${game.title} to favorites`}
-          className={`absolute right-2.5 top-2.5 z-[4] flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-colors ${
+          className={`absolute right-2.5 top-2.5 z-[4] flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition active:scale-90 ${
             favored
               ? "bg-[#FF1E42]/20 text-[#FF1E42] ring-1 ring-[#FF1E42]/65"
               : "bg-black/60 text-white ring-1 ring-white/20 hover:bg-black/85"
           }`}
         >
           <Heart className={`h-4 w-4 ${favored ? "fill-[#FF1E42]" : ""}`} />
-        </motion.button>
+        </button>
         )}
       </div>
 
@@ -132,13 +124,13 @@ export function GameCard({
           <span className="truncate rounded-md bg-elevated px-2 py-0.5 text-[11px] font-medium text-ink-2">
             {primaryGenre}
           </span>
-          <div className="flex shrink-0 items-center gap-1.5 text-ink-3" aria-label="Supported platforms">
-            {game.desktop && <Monitor className="h-3.5 w-3.5" aria-hidden="true" />}
-            {game.mobile && <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />}
+          <div className="flex shrink-0 items-center gap-1 font-mono-tech text-[10px] font-semibold uppercase text-ink-3" aria-label="Supported platforms">
+            {game.desktop && <span className="rounded bg-elevated px-1.5 py-0.5">PC</span>}
+            {game.mobile && <span className="rounded bg-elevated px-1.5 py-0.5">Mobile</span>}
           </div>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
 

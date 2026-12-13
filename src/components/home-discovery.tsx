@@ -171,7 +171,33 @@ export function HomeDiscovery() {
   const drivingRest = CATALOG_META.sections.drivingRacing.slice(2, 6);
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-14 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto max-w-[1440px] space-y-12 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      {/* Brand Identity Header (signals VOLTARC brand + sitelink hubs clearly to Google & visitors) */}
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1">
+          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+            VOLTARC — Free Online Browser Games
+          </h1>
+          <p className="text-sm text-ink-2">
+            Play {CATALOG_META.totalGames.toLocaleString()} dedicated &amp; {(CATALOG_META.totalMoreGames || 36000).toLocaleString()}+ instant HTML5 &amp; 3D WebGL games — no download, no login.
+          </p>
+        </div>
+        <nav aria-label="Popular game hubs" className="flex flex-wrap items-center gap-2 font-mono-tech text-xs">
+          <Link href="/trending/" className="rounded-full border border-line bg-surface px-3 py-1 text-ink-2 transition hover:border-[#FF1E42]/50 hover:text-ink">
+            Trending
+          </Link>
+          <Link href="/new-games/" className="rounded-full border border-line bg-surface px-3 py-1 text-ink-2 transition hover:border-[#FF1E42]/50 hover:text-ink">
+            New Games
+          </Link>
+          <Link href="/categories/" className="rounded-full border border-line bg-surface px-3 py-1 text-ink-2 transition hover:border-[#FF1E42]/50 hover:text-ink">
+            {CATALOG_META.totalGenres} Categories
+          </Link>
+          <Link href="/more-games/" className="rounded-full border border-[#FF1E42]/40 bg-[#FF1E42]/10 px-3 py-1 font-semibold text-[#FF1E42] transition hover:bg-[#FF1E42] hover:text-white">
+            More Games ({(CATALOG_META.totalMoreGames || 36000).toLocaleString()}+)
+          </Link>
+        </nav>
+      </header>
+
       {/* A. Hero / Bento Spotlight Section */}
       <HeroSpotlight games={CATALOG_META.heroGames} />
 

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://voltarc.codelove.in/sitemap-core.xml</loc>
+    <lastmod>2026-12-13</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://voltarc.codelove.in/sitemap-games-1.xml</loc>
+    <lastmod>2026-12-13</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://voltarc.codelove.in/sitemap-games-2.xml</loc>
+    <lastmod>2026-12-13</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://voltarc.codelove.in/sitemap-games-3.xml</loc>
+    <lastmod>2026-12-13</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://voltarc.codelove.in/sitemap-games-4.xml</loc>
+    <lastmod>2026-12-13</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://voltarc.codelove.in/sitemap-games-5.xml</loc>
+    <lastmod>2026-12-13</lastmod>
+  </sitemap>
+</sitemapindex>

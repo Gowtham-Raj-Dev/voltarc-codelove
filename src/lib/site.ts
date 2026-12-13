@@ -5,7 +5,7 @@ export const SITE = {
   domainName: "voltarc.codelove.in",
   tagline: "Instant-Play Cloud Arcade",
   description:
-    "Play 3,000+ instant HTML5, 3D WebGL, puzzle, action, and mobile browser games with zero downloads. Pure dark & light theater mode, smart discovery, and cross-device play.",
+    "Play 40,000+ instant HTML5, 3D WebGL, puzzle, action, and mobile browser games with zero downloads. Pure dark & light theater mode, smart discovery, and cross-device play.",
   keywords: [
     "voltarc",
     "voltarc games",

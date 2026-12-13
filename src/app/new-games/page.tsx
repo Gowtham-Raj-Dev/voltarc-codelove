@@ -6,7 +6,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "New Games",
-  description: "Play the newest additions to our 3,000+ instant HTML5 & WebGL browser game library.",
+  description: "Play the newest additions to our 40,000+ instant HTML5 & WebGL browser game library.",
   alternates: { canonical: absoluteUrl("/new-games/") },
 };
 

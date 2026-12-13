@@ -156,9 +156,9 @@ export function HeroSpotlight({ games }: HeroSpotlightProps) {
                 </div>
               </div>
 
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.06] text-white">
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.06] text-white">
                 {activeGame.title}
-              </h1>
+              </h2>
 
               <p className="max-w-xl line-clamp-2 text-sm sm:text-[15px] leading-relaxed text-neutral-200">
                 {activeGame.shortDesc}

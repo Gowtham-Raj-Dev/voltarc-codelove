@@ -65,8 +65,9 @@ export default async function GameDetailPage({
   const game = getGameBySlug(slug);
   if (!game) notFound();
 
-  const similarGames = getSimilarGames(game, 12);
+  const similarGames = getSimilarGames(game, 4);
   const primaryGenre = game.genres[0];
+  const genreLabel = primaryGenre ? formatSlugLabel(primaryGenre) : "Browser";
 
   const jsonLd = [
     {
@@ -86,10 +87,33 @@ export default async function GameDetailPage({
       ]
         .filter(Boolean)
         .join(", "),
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: `Is ${game.title} free to play without login or download?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `Yes, ${game.title} is 100% free on VOLTARC and launches instantly in your browser with no download, no account, and no login required.`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: `Can I play ${game.title} on mobile phone or Chromebook?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `Yes, ${game.title} is an HTML5 ${genreLabel.toLowerCase()} game built for desktop browsers, Chromebooks, and mobile devices.`,
+          },
+        },
+      ],
     },
     breadcrumbJsonLd([
       ...(primaryGenre
-        ? [{ name: `${formatSlugLabel(primaryGenre)} Games`, path: `/category/${primaryGenre}/` }]
+        ? [{ name: `${genreLabel} Games`, path: `/category/${primaryGenre}/` }]
         : [{ name: "Explore Games", path: "/games/" }]),
       { name: game.title, path: `/game/${game.slug}/` },
     ]),
