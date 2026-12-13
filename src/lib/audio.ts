@@ -40,6 +40,7 @@ export function normalizeGameAllow(allow: string): string {
     "speaker-selection",
     "encrypted-media",
     "picture-in-picture",
+    "storage-access",
   ];
   const parts = allow
     .split(";")

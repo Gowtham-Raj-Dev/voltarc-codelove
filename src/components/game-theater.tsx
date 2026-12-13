@@ -22,6 +22,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { GameCarousel } from "@/components/game-carousel";
+import { GameFeedback } from "@/components/game-feedback";
 import { normalizeGameAllow, unlockBrowserAudio } from "@/lib/audio";
 import { formatSlugLabel, parseDescriptionParagraphs } from "@/lib/catalog";
 import { resolveGameEmbedUrl } from "@/lib/more-games";
@@ -276,7 +277,7 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
                   title={game.title}
                   allow={normalizedAllow}
                   allowFullScreen
-                  referrerPolicy="strict-origin-when-cross-origin"
+                  referrerPolicy="no-referrer-when-downgrade"
                   onLoad={() => iframeRef.current?.focus()}
                   className="h-full w-full border-0 bg-black"
                 />
@@ -550,6 +551,8 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
             </div>
           </aside>
         </section>
+
+        <GameFeedback gameSlug={game.slug} gameTitle={game.title} />
 
         <GameCarousel
           title="Similar Games"

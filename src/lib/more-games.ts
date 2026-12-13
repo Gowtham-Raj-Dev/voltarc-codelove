@@ -23,13 +23,13 @@ export const gmPlayUrl = (hash: string) => `https://html5.gamemonetize.co/${hash
  * GameMonetize's SDK attributes plays and ads even if a browser strips Referer.
  */
 export function resolveGameEmbedUrl(source: GameSource | undefined, gameURL: string): string {
-  if (source !== "gamemonetize" && !/gamemonetize\.co/i.test(gameURL)) return gameURL;
+  if (source !== "gamemonetize" && !/gamemonetize\.(com|co)\b/i.test(gameURL)) return gameURL;
   if (typeof window !== "undefined" && /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) {
     return gameURL;
   }
   try {
     const parsed = new URL(gameURL);
-    if (!parsed.searchParams.has("gamedomain")) {
+    if (!parsed.searchParams.get("gamedomain")) {
       parsed.searchParams.set("gamedomain", SITE.domainName);
     }
     return parsed.toString();
