@@ -442,17 +442,17 @@ fs.writeFileSync(path.join(GENERATED_DIR, "catalog-meta.json"), JSON.stringify(m
 
 const indexKB = Math.round(fs.statSync(path.join(PUBLIC_DATA_DIR, "games-index.json")).size / 1024);
 
-// Sharded sitemaps in public/ (mirrors models.codelove.in architecture: sitemap.xml index + <=2,500 URL shards with image tags)
+// Direct single <urlset> sitemap.xml in public/ (~3.3 MB, 10,241 URLs — well within Google's 50,000 URL / 50 MB limit
+// so Search Console shows the full discovered URL count immediately instead of "0" under a Sitemap index).
 {
   const SITE_ORIGIN = (process.env.NEXT_PUBLIC_SITE_URL || "https://voltarc.codelove.in").replace(/\/$/, "");
   const PUBLIC_DIR = path.join(ROOT, "public");
-  const SHARD_SIZE = 2500;
   const today = new Date().toISOString().slice(0, 10);
   const escXml = (s) =>
     String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
   const abs = (p) => new URL(p, `${SITE_ORIGIN}/`).toString();
 
-  // Remove stale shard files if catalog shrinks/changes
+  // Remove stale shard files
   for (const name of fs.readdirSync(PUBLIC_DIR)) {
     if (/^sitemap(-core|-games-\d+)?\.xml$/i.test(name)) fs.rmSync(path.join(PUBLIC_DIR, name));
   }
@@ -462,7 +462,7 @@ const indexKB = Math.round(fs.statSync(path.join(PUBLIC_DATA_DIR, "games-index.j
     "/collections/", "/favorites/", "/recently-played/", "/about/", "/privacy/", "/terms/",
     "/community/", "/contact/",
   ];
-  const coreEntries = [
+  const entries = [
     ...staticPaths.map((p) => ({
       loc: abs(p),
       freq: p === "/" ? "daily" : "weekly",
@@ -475,47 +475,29 @@ const indexKB = Math.round(fs.statSync(path.join(PUBLIC_DATA_DIR, "games-index.j
       pri: "0.75",
       img: g.preview || "",
     })),
+    ...fullGames.map((g) => ({
+      loc: abs(`/game/${g.slug}/`),
+      freq: "monthly",
+      pri: "0.7",
+      img: g.preview || g.icon || "",
+    })),
   ];
-  const gameEntries = fullGames.map((g) => ({
-    loc: abs(`/game/${g.slug}/`),
-    freq: "monthly",
-    pri: "0.7",
-    img: g.preview || g.icon || "",
-  }));
 
-  const renderSet = (list) => {
-    const body = list
-      .map((u) => [
-        "  <url>",
-        `    <loc>${escXml(u.loc)}</loc>`,
-        `    <lastmod>${today}</lastmod>`,
-        `    <changefreq>${u.freq}</changefreq>`,
-        `    <priority>${u.pri}</priority>`,
-        ...(u.img ? [`    <image:image><image:loc>${escXml(abs(u.img))}</image:loc></image:image>`] : []),
-        "  </url>",
-      ].join("\n"))
-      .join("\n");
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${body}\n</urlset>\n`;
-  };
-
-  const shards = [{ name: "sitemap-core.xml", list: coreEntries }];
-  for (let i = 0; i < gameEntries.length; i += SHARD_SIZE) {
-    shards.push({
-      name: `sitemap-games-${Math.floor(i / SHARD_SIZE) + 1}.xml`,
-      list: gameEntries.slice(i, i + SHARD_SIZE),
-    });
-  }
-  for (const s of shards) fs.writeFileSync(path.join(PUBLIC_DIR, s.name), renderSet(s.list), "utf8");
-
-  const idxXml = [
-    `<?xml version="1.0" encoding="UTF-8"?>`,
-    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-    ...shards.map((s) => `  <sitemap>\n    <loc>${escXml(abs(`/${s.name}`))}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`),
-    `</sitemapindex>`,
-    "",
-  ].join("\n");
-  fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), idxXml, "utf8");
-  console.log(`prepare-catalog: wrote ${shards.length} sitemap shard(s) (${coreEntries.length + gameEntries.length} URLs)`);
+  const body = entries
+    .map((u) => [
+      "  <url>",
+      `    <loc>${escXml(u.loc)}</loc>`,
+      `    <lastmod>${today}</lastmod>`,
+      `    <changefreq>${u.freq}</changefreq>`,
+      `    <priority>${u.pri}</priority>`,
+      ...(u.img ? [`    <image:image><image:loc>${escXml(abs(u.img))}</image:loc></image:image>`] : []),
+      "  </url>",
+    ].join("\n"))
+    .join("\n");
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${body}\n</urlset>\n`;
+  fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), xml, "utf8");
+  const smMB = (Buffer.byteLength(xml, "utf8") / 1024 / 1024).toFixed(2);
+  console.log(`prepare-catalog: wrote direct sitemap.xml (${entries.length} URLs, ${smMB} MB)`);
 }
 
 console.log(
