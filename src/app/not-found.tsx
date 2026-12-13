@@ -1,5 +1,11 @@
-import Link from "next/link";
-import { Compass, Gamepad2 } from "lucide-react";
+import type { Metadata } from "next";
+import { Gamepad2 } from "lucide-react";
+import { NotFoundRedirect } from "./not-found-redirect";
+
+export const metadata: Metadata = {
+  title: "404 — Page Not Found",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
@@ -11,21 +17,7 @@ export default function NotFound() {
       <p className="text-sm sm:text-base text-ink-2">
         That game or category route does not exist. Jump back into the arcade or explore all titles.
       </p>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Link
-          href="/"
-          className="rounded-full bg-[#FF1E42] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#FF3355]"
-        >
-          Back to Discover
-        </Link>
-        <Link
-          href="/games/"
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-2.5 text-xs font-semibold text-ink hover:bg-elevated"
-        >
-          <Compass className="h-4 w-4 text-[#FF1E42]" />
-          Explore Games
-        </Link>
-      </div>
+      <NotFoundRedirect />
     </div>
   );
 }

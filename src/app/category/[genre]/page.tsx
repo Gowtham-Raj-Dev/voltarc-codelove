@@ -21,9 +21,9 @@ export async function generateMetadata({
   const genre = getGenreMeta(genreSlug);
   if (!genre) return { title: "Category Not Found" };
 
-  const title = `${genre.label} Games — Play ${genre.count.toLocaleString()} Free Online`;
+  const title = `Free ${genre.label} Games Online — Play ${genre.count.toLocaleString()} Unblocked (No Download)`;
   const description = clampDescription(
-    `Discover and play ${genre.count.toLocaleString()} free ${genre.label.toLowerCase()} games directly in your browser on desktop or mobile with zero downloads.`
+    `Play ${genre.count.toLocaleString()} free ${genre.label.toLowerCase()} games online right in your browser — no download, no login, works on mobile & PC.`
   );
 
   return {

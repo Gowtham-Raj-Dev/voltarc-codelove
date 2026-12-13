@@ -22,10 +22,11 @@ export async function generateMetadata({
   if (!game) return { title: "Game Not Found" };
 
   const primaryGenre = game.genres[0] ? formatSlugLabel(game.genres[0]) : "Browser";
-  const title = `${game.title} — Play Free ${primaryGenre} Game Online`;
+  const title = `${game.title} — Play Free ${primaryGenre} Game Online (No Download, Unblocked)`;
   const description = clampDescription(
-    game.shortDesc ||
-      `Play ${game.title} instantly in your browser on desktop or mobile. No downloads required.`
+    game.shortDesc
+      ? `Play ${game.title} free online — no download, no login, instant ${primaryGenre.toLowerCase()} action. ${game.shortDesc}`
+      : `Play ${game.title} free online in your browser on desktop or mobile. No download, no login, instant play.`
   );
 
   return {
