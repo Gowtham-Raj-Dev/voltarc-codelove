@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { Heart, Play } from "lucide-react";
+import { Gamepad2, Heart, Play } from "lucide-react";
 import { formatSlugLabel } from "@/lib/catalog";
 import { useFavorites } from "@/lib/storage";
 import type { GameCardData } from "@/lib/types";
@@ -30,9 +31,21 @@ export function GameCard({
 
   const href = game.href ?? `/game/${game.slug}/`;
   const primaryGenre = game.genres[0] ? formatSlugLabel(game.genres[0]) : "Arcade";
-  const imgSrc = usePortraitFrame
+  const primaryImg = usePortraitFrame
     ? game.icon || game.preview
     : game.preview || game.icon;
+  const fallbackImg = usePortraitFrame
+    ? game.preview || ""
+    : game.icon || "";
+  const [imgState, setImgState] = useState<"primary" | "fallback" | "none">("primary");
+  const resolvedSrc = imgState === "primary" ? primaryImg : imgState === "fallback" ? fallbackImg : "";
+  const handleImgError = () => {
+    if (imgState === "primary" && fallbackImg && fallbackImg !== primaryImg) {
+      setImgState("fallback");
+    } else {
+      setImgState("none");
+    }
+  };
 
   return (
     <div className="group card-elevation relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#FF1E42]/55">
@@ -43,27 +56,37 @@ export function GameCard({
         }`}
       >
         <Link href={href} className="block h-full w-full" aria-label={`Play ${game.title}`}>
-          {!usePortraitFrame && isVerticalOnly ? (
+          {imgState === "none" || !resolvedSrc ? (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-neutral-900 via-black to-neutral-950 p-4 text-center">
+              <Gamepad2 className="h-8 w-8 text-[#FF1E42]/80" />
+              <span className="line-clamp-1 font-heading text-xs font-bold text-white/80">
+                {game.title}
+              </span>
+            </div>
+          ) : !usePortraitFrame && isVerticalOnly ? (
             <>
               <img
-                src={game.preview || game.icon}
+                src={resolvedSrc}
                 alt=""
                 aria-hidden="true"
                 loading={priority ? "eager" : "lazy"}
+                onError={handleImgError}
                 className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-md"
               />
               <img
-                src={game.icon || game.preview}
+                src={imgState === "primary" ? (game.icon || resolvedSrc) : resolvedSrc}
                 alt={game.title}
                 loading={priority ? "eager" : "lazy"}
+                onError={handleImgError}
                 className="relative z-[1] mx-auto h-full w-auto max-w-[68%] object-contain py-1.5 drop-shadow-[0_6px_18px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-105"
               />
             </>
           ) : (
             <img
-              src={imgSrc}
+              src={resolvedSrc}
               alt={game.title}
               loading={priority ? "eager" : "lazy"}
+              onError={handleImgError}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           )}

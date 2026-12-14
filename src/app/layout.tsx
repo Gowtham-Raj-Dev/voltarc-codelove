@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { JetBrains_Mono, Oxanium, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion-provider";
 import { SiteFooter } from "@/components/site-footer";
@@ -157,8 +158,6 @@ export default function RootLayout({
               "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BH4LSNBSZC');",
           }}
         />
-        {/* CodeLove Analytics (admin.codelove.in) */}
-        <script async src="https://admin.codelove.in/t.js" />
       </head>
       <body className="min-h-screen bg-canvas text-ink ambient-backdrop flex flex-col">
         <script
@@ -171,6 +170,8 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <SiteFooter />
         </MotionProvider>
+        {/* CodeLove Analytics + Ecosystem Floater (loaded after React hydration) */}
+        <Script src="https://admin.codelove.in/t.js" strategy="afterInteractive" />
       </body>
     </html>
   );

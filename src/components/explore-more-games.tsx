@@ -99,7 +99,7 @@ export function ExploreMoreGames({ currentSlug, excludeSlugs, genres }: ExploreM
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3.5 sm:gap-4">
             {featuredGames.map((g) => (
-              <GameCard key={g.slug} game={g} aspect="adaptive" />
+              <GameCard key={g.slug} game={g} aspect="landscape" />
             ))}
           </div>
         </div>
@@ -129,7 +129,7 @@ export function ExploreMoreGames({ currentSlug, excludeSlugs, genres }: ExploreM
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3.5 sm:gap-4">
             {visibleMore.map((g) => (
-              <GameCard key={g.slug} game={g} aspect="adaptive" />
+              <GameCard key={g.slug} game={g} aspect="landscape" />
             ))}
           </div>
 
