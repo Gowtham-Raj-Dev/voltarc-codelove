@@ -2,6 +2,9 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowUpDown,
+  Check,
+  ChevronDown,
   Heart,
   ImagePlus,
   MessageSquare,
@@ -299,7 +302,27 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
   const [editSaving, setEditSaving] = useState(false);
 
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const [sortOpen, setSortOpen] = useState(false);
+  const sortRef = useRef<HTMLDivElement | null>(null);
   const imgInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!sortOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (sortRef.current && !sortRef.current.contains(e.target as Node)) {
+        setSortOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSortOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [sortOpen]);
 
   // Determine exact canonical path (/game/<slug>/ on dedicated pages, or /play/?g=... when played via dynamic loader).
   useEffect(() => {
@@ -893,41 +916,48 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
       <section
         id="game-reviews"
         aria-labelledby="game-reviews-heading"
-        className="rounded-[28px] border border-white/10 bg-[#141728]/90 p-5 sm:p-8 shadow-2xl"
+        className="rounded-[28px] border border-line bg-surface p-5 sm:p-8"
       >
-        <h2 id="game-reviews-heading" className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+        <h2 id="game-reviews-heading" className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
           {gameTitle} — Ratings &amp; Comments
         </h2>
-        <p className="mt-1 text-sm text-zinc-400">
+        <p className="mt-1 text-sm text-ink-2">
           Rate this game, drop a like, or join the public conversation.
         </p>
       </section>
     );
   }
 
+  const sortOptions: { id: "newest" | "liked" | "highest"; label: string }[] = [
+    { id: "newest", label: "Newest" },
+    { id: "liked", label: "Most Liked" },
+    { id: "highest", label: "Highest Rated" },
+  ];
+  const activeSortLabel = sortOptions.find((o) => o.id === sortBy)?.label || "Newest";
+
   return (
     <section
       id="game-reviews"
       aria-labelledby="game-reviews-heading"
-      className="rounded-[28px] border border-white/10 bg-[#141728]/90 p-5 sm:p-8 shadow-2xl space-y-6"
+      className="rounded-[28px] border border-line bg-surface p-5 sm:p-8 space-y-6"
     >
       {/* Header & Aggregate Rating / Likes Summary */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/10 pb-6">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-line pb-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/10 border border-amber-400/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+          <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/10 border border-amber-400/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-500 dark:text-amber-300">
             <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
             Player Ratings, Likes & Public Discussion
           </div>
-          <h2 id="game-reviews-heading" className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+          <h2 id="game-reviews-heading" className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
             {gameTitle} — Ratings & Comments
           </h2>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-ink-2">
             Rate this game, drop a like, or join the public conversation. Anyone can reply publicly!
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/30 px-4 py-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-line bg-elevated px-4 py-3">
             <div className="text-3xl font-black text-amber-400 tabular-nums">
               {stats.ratedCount ? stats.avg.toFixed(1) : "—"}
             </div>
@@ -937,12 +967,12 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                   <Star
                     key={s}
                     className={`h-4 w-4 ${
-                      s <= Math.round(stats.avg) ? "fill-amber-400 text-amber-400" : "text-zinc-600"
+                      s <= Math.round(stats.avg) ? "fill-amber-400 text-amber-400" : "text-ink-3/40"
                     }`}
                   />
                 ))}
               </div>
-              <div className="text-xs text-zinc-400">
+              <div className="text-xs text-ink-2">
                 {stats.ratedCount} {stats.ratedCount === 1 ? "rating" : "ratings"} · {stats.totalComments} comments
               </div>
             </div>
@@ -954,13 +984,13 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
             disabled={quickLiked || quickLiking}
             className={`inline-flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-bold transition ${
               quickLiked
-                ? "border-rose-400/40 bg-rose-500/20 text-rose-200"
-                : "border-white/15 bg-white/5 text-white hover:border-rose-400/50 hover:bg-rose-500/15"
+                ? "border-[#FF1E42]/50 bg-[#FF1E42]/15 text-[#FF1E42]"
+                : "border-line bg-elevated text-ink hover:border-[#FF1E42]/50 hover:bg-[#FF1E42]/10"
             }`}
           >
-            <Heart className={`h-4 w-4 ${quickLiked ? "fill-rose-500 text-rose-500" : "text-rose-400"}`} />
+            <Heart className={`h-4 w-4 ${quickLiked ? "fill-[#FF1E42] text-[#FF1E42]" : "text-[#FF1E42]"}`} />
             <span>{quickLiked ? "Liked!" : quickLiking ? "Saving..." : "Like Game"}</span>
-            <span className="rounded-full bg-black/30 px-2 py-0.5 text-xs tabular-nums">
+            <span className="rounded-full bg-canvas px-2 py-0.5 text-xs text-ink-2 tabular-nums">
               {stats.totalLikes}
             </span>
           </button>
@@ -969,10 +999,10 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
 
       {/* Interactive Rate & Comment Form + Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <form onSubmit={handleSubmit} className="lg:col-span-8 space-y-4 rounded-2xl border border-white/10 bg-black/25 p-4 sm:p-5">
+        <form onSubmit={handleSubmit} className="lg:col-span-8 space-y-4 rounded-2xl border border-line bg-elevated p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Your Rating:</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-ink-2">Your Rating:</span>
               <div className="flex items-center gap-1" onMouseLeave={() => setHoverRating(0)}>
                 {[1, 2, 3, 4, 5].map((s) => (
                   <button
@@ -985,13 +1015,13 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                   >
                     <Star
                       className={`h-6 w-6 ${
-                        s <= activeStar ? "fill-amber-400 text-amber-400" : "text-zinc-600"
+                        s <= activeStar ? "fill-amber-400 text-amber-400" : "text-ink-3/40"
                       }`}
                     />
                   </button>
                 ))}
               </div>
-              <span className="text-xs font-semibold text-amber-300">{rating}/5</span>
+              <span className="text-xs font-semibold text-amber-500 dark:text-amber-300">{rating}/5</span>
             </div>
 
             <div className="flex flex-wrap gap-1.5">
@@ -1002,8 +1032,8 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                   onClick={() => setCategory(k)}
                   className={`rounded-full px-3 py-1 text-xs font-semibold border transition ${
                     category === k
-                      ? "border-[#FF1E42] bg-[#FF1E42]/20 text-white"
-                      : "border-white/10 bg-white/5 text-zinc-400 hover:text-white"
+                      ? "border-[#FF1E42] bg-[#FF1E42]/15 text-ink"
+                      : "border-line bg-surface text-ink-2 hover:text-ink"
                   }`}
                 >
                   {CAT_LABELS[k].label}
@@ -1019,11 +1049,11 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
               onChange={(e) => setName(e.target.value)}
               maxLength={50}
               placeholder="Your name (optional)"
-              className="sm:col-span-1 rounded-xl border border-white/10 bg-[#0d0f1a] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF1E42] focus:outline-none"
+              className="sm:col-span-1 rounded-xl border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-[#FF1E42] focus:outline-none"
             />
-            <div className="sm:col-span-2 flex items-center gap-2 text-xs text-zinc-400">
+            <div className="sm:col-span-2 flex items-center gap-2 text-xs text-ink-2">
               <span>Posting publicly on VOLTARC for</span>
-              <span className="truncate font-semibold text-zinc-200">{gameTitle}</span>
+              <span className="truncate font-semibold text-ink">{gameTitle}</span>
             </div>
           </div>
 
@@ -1033,13 +1063,13 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
             maxLength={1500}
             rows={3}
             placeholder="Share your review, high score tip, bug report, or question..."
-            className="w-full rounded-xl border border-white/10 bg-[#0d0f1a] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF1E42] focus:outline-none"
+            className="w-full rounded-xl border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-[#FF1E42] focus:outline-none"
           />
 
           {postImgs.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {postImgs.map((src, idx) => (
-                <div key={idx} className="relative h-16 w-20 overflow-hidden rounded-lg border border-white/15">
+                <div key={idx} className="relative h-16 w-20 overflow-hidden rounded-lg border border-line-strong">
                   <img src={src} alt="Attached screenshot" className="h-full w-full object-cover" />
                   <button
                     type="button"
@@ -1067,12 +1097,12 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
               <button
                 type="button"
                 onClick={() => imgInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-2 hover:text-ink hover:border-line-strong"
               >
                 <ImagePlus className="h-4 w-4" />
                 Add Screenshot
               </button>
-              <span className="text-xs text-zinc-500">{message.length}/1500</span>
+              <span className="text-xs text-ink-3">{message.length}/1500</span>
             </div>
 
             <button
@@ -1089,8 +1119,8 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
             <div
               className={`rounded-xl px-3.5 py-2.5 text-xs font-medium ${
                 submitNotice.kind === "ok"
-                  ? "bg-emerald-500/15 text-emerald-200 border border-emerald-400/20"
-                  : "bg-rose-500/15 text-rose-200 border border-rose-400/20"
+                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-200 border border-emerald-400/25"
+                  : "bg-rose-500/15 text-rose-600 dark:text-rose-200 border border-rose-400/25"
               }`}
             >
               {submitNotice.text}
@@ -1099,29 +1129,29 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
         </form>
 
         {/* Rating breakdown */}
-        <div className="lg:col-span-4 rounded-2xl border border-white/10 bg-black/25 p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-4 rounded-2xl border border-line bg-elevated p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div className="space-y-2.5">
-            <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">Rating Breakdown</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-ink-2">Rating Breakdown</div>
             {stats.dist.map(({ star, count }) => {
               const pct = stats.ratedCount ? Math.round((count / stats.ratedCount) * 100) : 0;
               return (
                 <div key={star} className="flex items-center gap-2.5 text-xs">
-                  <span className="w-8 font-bold text-amber-300">{star}★</span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
+                  <span className="w-8 font-bold text-amber-500 dark:text-amber-300">{star}★</span>
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-canvas">
                     <div className="h-full rounded-full bg-amber-400 transition-all" style={{ width: `${pct}%` }} />
                   </div>
-                  <span className="w-7 text-right text-zinc-400 tabular-nums">{count}</span>
+                  <span className="w-7 text-right text-ink-2 tabular-nums">{count}</span>
                 </div>
               );
             })}
           </div>
-          <p className="text-[11px] leading-relaxed text-zinc-400">
-            All comments, star ratings, likes, and replies sync live with CodeLove Admin so Gowtham & players can respond directly.
+          <p className="text-[11px] leading-relaxed text-ink-3">
+            All comments, star ratings, likes, and replies sync live with CodeLove Admin so Gowtham &amp; players can respond directly.
           </p>
         </div>
       </div>
 
-      {/* Filters & Sort */}
+      {/* Filters & Custom Sort Dropdown */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div className="flex flex-wrap items-center gap-1.5">
           {[
@@ -1137,8 +1167,8 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
               onClick={() => setFilterCat(tab.id as typeof filterCat)}
               className={`rounded-full px-3 py-1.5 text-xs font-semibold border transition ${
                 filterCat === tab.id
-                  ? "border-white/30 bg-white/15 text-white"
-                  : "border-white/10 bg-white/5 text-zinc-400 hover:text-white"
+                  ? "border-line-strong bg-elevated text-ink"
+                  : "border-line bg-surface text-ink-2 hover:text-ink"
               }`}
             >
               {tab.label}
@@ -1146,30 +1176,67 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
           ))}
         </div>
 
-        <select
-          value={sortBy}
-          onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-          aria-label="Sort comments"
-          className="rounded-xl border border-white/10 bg-[#0d0f1a] px-3 py-1.5 text-xs font-semibold text-zinc-200 focus:border-[#FF1E42] focus:outline-none"
-        >
-          <option value="newest">Sort: Newest</option>
-          <option value="liked">Sort: Most Liked</option>
-          <option value="highest">Sort: Highest Rated</option>
-        </select>
+        {/* Custom VOLTARC Dropdown */}
+        <div ref={sortRef} className="relative">
+          <button
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded={sortOpen}
+            aria-label="Sort comments"
+            onClick={() => setSortOpen((v) => !v)}
+            className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-elevated px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-[#FF1E42]/60"
+          >
+            <ArrowUpDown className="h-3.5 w-3.5 text-[#FF1E42]" />
+            <span>Sort: {activeSortLabel}</span>
+            <ChevronDown className={`h-3.5 w-3.5 text-ink-3 transition-transform duration-150 ${sortOpen ? "rotate-180" : ""}`} />
+          </button>
+
+          {sortOpen && (
+            <div
+              role="listbox"
+              aria-label="Sort comments"
+              className="absolute right-0 z-30 mt-2 w-48 overflow-hidden rounded-2xl border border-line-strong bg-surface p-1.5 shadow-2xl"
+            >
+              {sortOptions.map((opt) => {
+                const active = sortBy === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    onClick={() => {
+                      setSortBy(opt.id);
+                      setSortOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-semibold transition ${
+                      active
+                        ? "bg-[#FF1E42]/15 text-[#FF1E42]"
+                        : "text-ink-2 hover:bg-elevated hover:text-ink"
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                    {active && <Check className="h-3.5 w-3.5" />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Comments Feed */}
       {error && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200">{error}</div>
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-500 dark:text-rose-200">{error}</div>
       )}
 
       {loading ? (
-        <div className="py-8 text-center text-sm text-zinc-400">Loading player ratings & comments...</div>
+        <div className="py-8 text-center text-sm text-ink-2">Loading player ratings &amp; comments...</div>
       ) : visibleItems.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/15 bg-black/20 p-8 text-center space-y-2">
-          <MessageSquare className="mx-auto h-7 w-7 text-zinc-500" />
-          <p className="text-sm font-semibold text-zinc-200">No comments yet for {gameTitle}</p>
-          <p className="text-xs text-zinc-400">Be the first to rate this game or leave a tip for other players!</p>
+        <div className="rounded-2xl border border-dashed border-line-strong bg-elevated/60 p-8 text-center space-y-2">
+          <MessageSquare className="mx-auto h-7 w-7 text-ink-3" />
+          <p className="text-sm font-semibold text-ink">No comments yet for {gameTitle}</p>
+          <p className="text-xs text-ink-2">Be the first to rate this game or leave a tip for other players!</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -1185,15 +1252,15 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
               <article
                 key={m.id}
                 className={`rounded-2xl border p-4 sm:p-5 space-y-3 ${
-                  m.pinned ? "border-amber-400/35 bg-amber-500/5" : "border-white/10 bg-black/25"
+                  m.pinned ? "border-amber-400/40 bg-amber-500/5" : "border-line bg-elevated"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold text-sm text-white">{m.name}</span>
-                    <span className="text-xs text-zinc-500">{relTime(m.createdMs)}</span>
+                    <span className="font-bold text-sm text-ink">{m.name}</span>
+                    <span className="text-xs text-ink-3">{relTime(m.createdMs)}</span>
                     {m.rating > 0 && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 border border-amber-400/25 px-2.5 py-0.5 text-xs font-bold text-amber-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 border border-amber-400/25 px-2.5 py-0.5 text-xs font-bold text-amber-500 dark:text-amber-300">
                         {Array.from({ length: m.rating }).map((_, i) => (
                           <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
                         ))}
@@ -1204,7 +1271,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                       {cat.label}
                     </span>
                     {m.status !== "open" && (
-                      <span className="rounded-full bg-emerald-500/15 border border-emerald-400/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                      <span className="rounded-full bg-emerald-500/15 border border-emerald-400/25 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">
                         {m.status === "replied" ? "Author Replied" : m.status}
                       </span>
                     )}
@@ -1217,11 +1284,11 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                       disabled={hasLiked}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
                         hasLiked
-                          ? "border-rose-400/40 bg-rose-500/20 text-rose-200"
-                          : "border-white/10 bg-white/5 text-zinc-300 hover:border-rose-400/40 hover:text-white"
+                          ? "border-[#FF1E42]/45 bg-[#FF1E42]/15 text-[#FF1E42]"
+                          : "border-line bg-surface text-ink-2 hover:border-[#FF1E42]/45 hover:text-ink"
                       }`}
                     >
-                      <Heart className={`h-3.5 w-3.5 ${hasLiked ? "fill-rose-500 text-rose-500" : ""}`} />
+                      <Heart className={`h-3.5 w-3.5 ${hasLiked ? "fill-[#FF1E42] text-[#FF1E42]" : ""}`} />
                       <span className="tabular-nums">{m.votes}</span>
                     </button>
 
@@ -1231,7 +1298,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                         setOpenReplyId(openReplyId === m.id ? null : m.id);
                         if (!repliesByMsg[m.id] && m.replyCount > 0) void fetchReplies(m.id);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-zinc-300 hover:bg-white/10 hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-ink-2 hover:border-line-strong hover:text-ink"
                     >
                       <Reply className="h-3.5 w-3.5" />
                       Reply ({replies.length || m.replyCount})
@@ -1247,7 +1314,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                             setEditMsg(m.message);
                             setEditRating(m.rating || 5);
                           }}
-                          className="rounded-full border border-white/10 bg-white/5 p-1.5 text-zinc-400 hover:text-white"
+                          className="rounded-full border border-line bg-surface p-1.5 text-ink-3 hover:text-ink"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
@@ -1255,7 +1322,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                           type="button"
                           aria-label="Delete comment"
                           onClick={() => void handleDeleteMessage(m)}
-                          className="rounded-full border border-white/10 bg-white/5 p-1.5 text-zinc-400 hover:text-rose-400"
+                          className="rounded-full border border-line bg-surface p-1.5 text-ink-3 hover:text-rose-500"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -1276,7 +1343,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                         >
                           <Star
                             className={`h-4 w-4 ${
-                              s <= editRating ? "fill-amber-400 text-amber-400" : "text-zinc-600"
+                              s <= editRating ? "fill-amber-400 text-amber-400" : "text-ink-3/40"
                             }`}
                           />
                         </button>
@@ -1286,7 +1353,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                       value={editMsg}
                       onChange={(e) => setEditMsg(e.target.value)}
                       rows={3}
-                      className="w-full rounded-xl border border-white/15 bg-[#0d0f1a] p-3 text-sm text-white"
+                      className="w-full rounded-xl border border-line-strong bg-canvas p-3 text-sm text-ink"
                     />
                     <div className="flex gap-2">
                       <button
@@ -1300,14 +1367,14 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold text-zinc-300"
+                        className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-ink-2"
                       >
                         Cancel
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <p className="text-sm leading-relaxed text-zinc-200 whitespace-pre-wrap">{m.message}</p>
+                  <p className="text-sm leading-relaxed text-ink whitespace-pre-wrap">{m.message}</p>
                 )}
 
                 {m.images.length > 0 && (
@@ -1317,7 +1384,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                         key={i}
                         type="button"
                         onClick={() => setLightboxSrc(src)}
-                        className="h-20 w-28 overflow-hidden rounded-xl border border-white/15 hover:opacity-90"
+                        className="h-20 w-28 overflow-hidden rounded-xl border border-line-strong hover:opacity-90"
                       >
                         <img src={src} alt="Player screenshot" className="h-full w-full object-cover" />
                       </button>
@@ -1327,17 +1394,17 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
 
                 {/* Public Replies Thread */}
                 {hasReplyThread && showThread && (
-                  <div className="mt-3 space-y-2.5 border-l-2 border-white/10 pl-4">
+                  <div className="mt-3 space-y-2.5 border-l-2 border-line-strong pl-4">
                     {m.reply && (
-                      <div className="rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-3 space-y-1">
+                      <div className="rounded-xl border border-emerald-400/25 bg-emerald-500/10 p-3 space-y-1">
                         <div className="flex items-center gap-2 text-xs">
-                          <span className="font-bold text-emerald-300">{m.replyBy || "Gowtham"}</span>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                          <span className="font-bold text-emerald-600 dark:text-emerald-300">{m.replyBy || "Gowtham"}</span>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-200">
                             <ShieldCheck className="h-3 w-3" /> Author
                           </span>
-                          {m.repliedMs > 0 && <span className="text-zinc-500">{relTime(m.repliedMs)}</span>}
+                          {m.repliedMs > 0 && <span className="text-ink-3">{relTime(m.repliedMs)}</span>}
                         </div>
-                        <p className="text-xs sm:text-sm text-zinc-200 whitespace-pre-wrap">{m.reply}</p>
+                        <p className="text-xs sm:text-sm text-ink whitespace-pre-wrap">{m.reply}</p>
                       </div>
                     )}
 
@@ -1347,20 +1414,20 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                         className={`rounded-xl border p-3 space-y-1.5 ${
                           r.isAuthor
                             ? "border-emerald-400/25 bg-emerald-500/10"
-                            : "border-white/10 bg-white/[0.03]"
+                            : "border-line bg-surface"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 text-xs">
                           <div className="flex items-center gap-2">
-                            <span className={`font-bold ${r.isAuthor ? "text-emerald-300" : "text-white"}`}>
+                            <span className={`font-bold ${r.isAuthor ? "text-emerald-600 dark:text-emerald-300" : "text-ink"}`}>
                               {r.isAuthor ? "Gowtham" : r.name}
                             </span>
                             {r.isAuthor && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-200">
                                 <ShieldCheck className="h-3 w-3" /> Author
                               </span>
                             )}
-                            <span className="text-zinc-500">{relTime(r.createdMs)}</span>
+                            <span className="text-ink-3">{relTime(r.createdMs)}</span>
                           </div>
 
                           {!r.isAuthor && ownedReplies[r.id] && (
@@ -1368,13 +1435,13 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                               type="button"
                               aria-label="Delete reply"
                               onClick={() => void handleDeleteReply(m.id, r)}
-                              className="text-zinc-500 hover:text-rose-400"
+                              className="text-ink-3 hover:text-rose-500"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
                           )}
                         </div>
-                        <p className="text-xs sm:text-sm text-zinc-200 whitespace-pre-wrap">{r.message}</p>
+                        <p className="text-xs sm:text-sm text-ink whitespace-pre-wrap">{r.message}</p>
                         {r.images.length > 0 && (
                           <div className="flex flex-wrap gap-2 pt-1">
                             {r.images.map((src, idx) => (
@@ -1382,7 +1449,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                                 key={idx}
                                 type="button"
                                 onClick={() => setLightboxSrc(src)}
-                                className="h-16 w-24 overflow-hidden rounded-lg border border-white/15"
+                                className="h-16 w-24 overflow-hidden rounded-lg border border-line-strong"
                               >
                                 <img src={src} alt="Reply screenshot" className="h-full w-full object-cover" />
                               </button>
@@ -1398,7 +1465,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                 {openReplyId === m.id && (
                   <form
                     onSubmit={(e) => void handleReplySubmit(e, m.id)}
-                    className="mt-3 space-y-2.5 rounded-xl border border-white/10 bg-[#0d0f1a] p-3"
+                    className="mt-3 space-y-2.5 rounded-xl border border-line bg-canvas p-3"
                   >
                     <div className="flex flex-col sm:flex-row gap-2">
                       <input
@@ -1407,7 +1474,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                         onChange={(e) => setReplyName(e.target.value)}
                         maxLength={50}
                         placeholder="Your name (optional)"
-                        className="sm:w-44 rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 text-xs text-white placeholder:text-zinc-500 focus:border-[#FF1E42] focus:outline-none"
+                        className="sm:w-44 rounded-lg border border-line bg-elevated px-3 py-1.5 text-xs text-ink placeholder:text-ink-3 focus:border-[#FF1E42] focus:outline-none"
                       />
                       <input
                         type="text"
@@ -1415,7 +1482,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                         onChange={(e) => setReplyText((p) => ({ ...p, [m.id]: e.target.value }))}
                         maxLength={1500}
                         placeholder={`Reply publicly to ${m.name}...`}
-                        className="flex-1 rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 text-xs text-white placeholder:text-zinc-500 focus:border-[#FF1E42] focus:outline-none"
+                        className="flex-1 rounded-lg border border-line bg-elevated px-3 py-1.5 text-xs text-ink placeholder:text-ink-3 focus:border-[#FF1E42] focus:outline-none"
                       />
                       <button
                         type="submit"
@@ -1426,7 +1493,7 @@ export function GameFeedback({ gameSlug, gameTitle }: GameFeedbackProps) {
                         {replySending[m.id] ? "Sending..." : "Send"}
                       </button>
                     </div>
-                    {replyErr[m.id] && <p className="text-xs text-rose-300">{replyErr[m.id]}</p>}
+                    {replyErr[m.id] && <p className="text-xs text-rose-500 dark:text-rose-300">{replyErr[m.id]}</p>}
                   </form>
                 )}
               </article>

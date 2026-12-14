@@ -133,10 +133,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${oxanium.variable} ${jetbrainsMono.variable}`}
+      data-theme="dark"
+      className={`dark ${plusJakarta.variable} ${oxanium.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="sitemap" type="application/xml" href={absoluteUrl("/sitemap.xml")} />
         <meta name="google-adsense-account" content="ca-pub-1282068947061740" />
         <script
@@ -159,7 +161,6 @@ export default function RootLayout({
         <script async src="https://admin.codelove.in/t.js" />
       </head>
       <body className="min-h-screen bg-canvas text-ink ambient-backdrop flex flex-col">
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}

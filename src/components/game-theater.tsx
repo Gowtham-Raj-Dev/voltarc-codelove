@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { GameCarousel } from "@/components/game-carousel";
 import { GameFeedback } from "@/components/game-feedback";
+import { ExploreMoreGames } from "@/components/explore-more-games";
 import { normalizeGameAllow, unlockBrowserAudio } from "@/lib/audio";
 import { formatSlugLabel, parseDescriptionParagraphs } from "@/lib/catalog";
 import { resolveGameEmbedUrl } from "@/lib/more-games";
@@ -560,6 +561,12 @@ export function GameTheater({ game, similarGames }: GameTheaterProps) {
           games={similarGames}
           viewAllHref={game.genres[0] ? `/category/${game.genres[0]}/` : "/games/"}
           viewAllLabel="See category"
+        />
+
+        <ExploreMoreGames
+          currentSlug={game.slug}
+          excludeSlugs={similarGames.map((g) => g.slug)}
+          genres={game.genres}
         />
       </div>
     </>
