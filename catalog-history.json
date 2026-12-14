@@ -35038,5 +35038,38 @@
    }
   ],
   "removed": 0
+ },
+ {
+  "date": "2026-12-14",
+  "pg": 3149,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "brainrot-animal-sniper",
+    "t": "Brainrot Animal Sniper",
+    "src": "pg"
+   },
+   {
+    "s": "cars-vs-keyboard",
+    "t": "Cars VS Keyboard",
+    "src": "pg"
+   },
+   {
+    "s": "empire-of-warriors",
+    "t": "Empire Of Warriors",
+    "src": "pg"
+   },
+   {
+    "s": "gladiators--chian--conquer",
+    "t": "Gladiators : chian & conquer",
+    "src": "pg"
+   },
+   {
+    "s": "idle-planet-cracker",
+    "t": "Idle Planet Cracker",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
  }
 ]
