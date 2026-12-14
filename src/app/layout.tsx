@@ -10,6 +10,7 @@ import { absoluteUrl, CODELOVE_NETWORK, SITE } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 import RouteScrollReset from "@/components/RouteScrollReset";
+import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -158,6 +159,8 @@ export default function RootLayout({
               "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BH4LSNBSZC');",
           }}
         />
+        {/* AdMaven Pop + Floater: switch on or off in src/lib/admaven.ts */}
+        {ADMAVEN_SCRIPT ? <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ADMAVEN_SCRIPT }} /> : null}
       </head>
       <body className="min-h-screen bg-canvas text-ink ambient-backdrop flex flex-col">
         <script
