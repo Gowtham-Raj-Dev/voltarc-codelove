@@ -142,12 +142,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="sitemap" type="application/xml" href={absoluteUrl("/sitemap.xml")} />
-        <meta name="google-adsense-account" content="ca-pub-1282068947061740" />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1282068947061740"
-          crossOrigin="anonymous"
-        />
+        {/* AdSense off: the owner wants no ads besides the in-game Playgama/GameMonetize ones on the games sites (2026-12-15). */}
         {/* Google Analytics 4 (CodeLove network property) */}
         <script
           async
