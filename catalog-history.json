@@ -35071,5 +35071,93 @@
    }
   ],
   "removed": 0
+ },
+ {
+  "date": "2026-12-15",
+  "pg": 3164,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "asmr-slice-relax",
+    "t": "ASMR: Slice & Relax",
+    "src": "pg"
+   },
+   {
+    "s": "dummy-archers",
+    "t": "Dummy Archers",
+    "src": "pg"
+   },
+   {
+    "s": "dig-the-carrot",
+    "t": "Dig the Carrot",
+    "src": "pg"
+   },
+   {
+    "s": "3d-chess-road-to-grandmaster",
+    "t": "3D Chess: Road to Grandmaster",
+    "src": "pg"
+   },
+   {
+    "s": "draw-to-friend",
+    "t": "Draw To Friend",
+    "src": "pg"
+   },
+   {
+    "s": "city-of-twins-metro",
+    "t": "City of Twins: Metro",
+    "src": "pg"
+   },
+   {
+    "s": "complete-it-draw-one-part",
+    "t": "Complete it - Draw One Part",
+    "src": "pg"
+   },
+   {
+    "s": "beware-of-the-traitor-on-the-ship",
+    "t": "Beware of the Traitor on the Ship",
+    "src": "pg"
+   },
+   {
+    "s": "santa-click",
+    "t": "Santa Click",
+    "src": "pg"
+   },
+   {
+    "s": "smash-bank",
+    "t": "Smash Bank",
+    "src": "pg"
+   },
+   {
+    "s": "merge--crash-car-smash",
+    "t": "Merge & Crash: Car Smash",
+    "src": "pg"
+   },
+   {
+    "s": "brick-breaker-ricochet-rally",
+    "t": "Brick Breaker: Ricochet Rally",
+    "src": "pg"
+   },
+   {
+    "s": "kawaii-room-decor-doll-house",
+    "t": "Kawaii Room: Decor Doll House",
+    "src": "pg"
+   },
+   {
+    "s": "robot-tv-invasion-suvivors",
+    "t": "Robot TV Invasion: Suvivors",
+    "src": "pg"
+   },
+   {
+    "s": "tung-sahur-bots-chase-room",
+    "t": "Tung Sahur Bots Chase Room",
+    "src": "pg"
+   },
+   {
+    "s": "asmr-repair-shop",
+    "t": "ASMR Repair Shop",
+    "src": "pg"
+   }
+  ],
+  "removed": 1
  }
 ]
