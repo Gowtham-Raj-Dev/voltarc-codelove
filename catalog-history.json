@@ -35159,5 +35159,48 @@
    }
   ],
   "removed": 1
+ },
+ {
+  "date": "2026-12-16",
+  "pg": 3171,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "alien-suck-it-up",
+    "t": "Alien: Suck It Up!",
+    "src": "pg"
+   },
+   {
+    "s": "baggy-jam-airport-puzzle",
+    "t": "Baggy Jam: Airport Puzzle",
+    "src": "pg"
+   },
+   {
+    "s": "cat-relic-museum",
+    "t": "Cat Relic Museum",
+    "src": "pg"
+   },
+   {
+    "s": "colorveyor-paint-3d",
+    "t": "Colorveyor Paint 3D",
+    "src": "pg"
+   },
+   {
+    "s": "frontier-tavern",
+    "t": "Frontier Tavern",
+    "src": "pg"
+   },
+   {
+    "s": "russian-klondike-solitaire",
+    "t": "Russian Klondike Solitaire",
+    "src": "pg"
+   },
+   {
+    "s": "santas-gift-factory-clicker",
+    "t": "Santa's Gift Factory Clicker",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
  }
 ]
