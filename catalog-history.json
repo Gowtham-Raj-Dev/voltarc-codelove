@@ -35202,5 +35202,43 @@
    }
   ],
   "removed": 0
+ },
+ {
+  "date": "2026-12-17",
+  "pg": 3177,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "fishing-and-guns",
+    "t": "Fishing and Guns",
+    "src": "pg"
+   },
+   {
+    "s": "graveyard-run",
+    "t": "Graveyard Run",
+    "src": "pg"
+   },
+   {
+    "s": "merge-turrets",
+    "t": "Merge Turrets",
+    "src": "pg"
+   },
+   {
+    "s": "mini-cars-island-racing",
+    "t": "Mini Cars: Island Racing",
+    "src": "pg"
+   },
+   {
+    "s": "one-bow-many-monsters",
+    "t": "One Bow Many Monsters",
+    "src": "pg"
+   },
+   {
+    "s": "speed-miner",
+    "t": "Speed Miner",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
  }
 ]
