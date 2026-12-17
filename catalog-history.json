@@ -35205,7 +35205,7 @@
  },
  {
   "date": "2026-12-17",
-  "pg": 3177,
+  "pg": 3189,
   "gm": 6900,
   "added": [
    {
@@ -35236,6 +35236,66 @@
    {
     "s": "speed-miner",
     "t": "Speed Miner",
+    "src": "pg"
+   },
+   {
+    "s": "bounce-knight",
+    "t": "Bounce Knight",
+    "src": "pg"
+   },
+   {
+    "s": "cozy-clues-hidden-object",
+    "t": "Cozy Clues: Hidden Object",
+    "src": "pg"
+   },
+   {
+    "s": "driveway-trickshot-club-3d",
+    "t": "Driveway Trickshot Club 3D",
+    "src": "pg"
+   },
+   {
+    "s": "relaxland-mini-challenge-game",
+    "t": "RelaxLand: Mini Challenge Game",
+    "src": "pg"
+   },
+   {
+    "s": "skypaw",
+    "t": "Skypaw",
+    "src": "pg"
+   },
+   {
+    "s": "squishy-merge-3d-dumplings--butter",
+    "t": "Squishy Merge 3D: Dumplings & Butter",
+    "src": "pg"
+   },
+   {
+    "s": "long-arm-stickman-adventure",
+    "t": "Long Arm Stickman Adventure",
+    "src": "pg"
+   },
+   {
+    "s": "car-parking-loop",
+    "t": "Car Parking Loop",
+    "src": "pg"
+   },
+   {
+    "s": "treasure-hunting-simulator",
+    "t": "Treasure Hunting Simulator",
+    "src": "pg"
+   },
+   {
+    "s": "shovel-the-snow",
+    "t": "Shovel the Snow!",
+    "src": "pg"
+   },
+   {
+    "s": "gacha-kings",
+    "t": "Gacha Kings",
+    "src": "pg"
+   },
+   {
+    "s": "scrap-racers",
+    "t": "Scrap Racers",
     "src": "pg"
    }
   ],
