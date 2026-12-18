@@ -35300,5 +35300,78 @@
    }
   ],
   "removed": 0
+ },
+ {
+  "date": "2026-12-18",
+  "pg": 3201,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "firedive-firefighter-simulator",
+    "t": "Firedive: Firefighter Simulator",
+    "src": "pg"
+   },
+   {
+    "s": "human-rocket-evolution",
+    "t": "Human Rocket Evolution",
+    "src": "pg"
+   },
+   {
+    "s": "jumper-jam",
+    "t": "Jumper Jam",
+    "src": "pg"
+   },
+   {
+    "s": "obby-beach-buggy-race",
+    "t": "Obby: Beach Buggy Race",
+    "src": "pg"
+   },
+   {
+    "s": "queen-makeup",
+    "t": "Queen Makeup",
+    "src": "pg"
+   },
+   {
+    "s": "sandrix-falling-sand-block",
+    "t": "Sandrix: Falling Sand Block",
+    "src": "pg"
+   },
+   {
+    "s": "seed-to-stall",
+    "t": "Seed to Stall",
+    "src": "pg"
+   },
+   {
+    "s": "kitchen-crunch",
+    "t": "Kitchen Crunch",
+    "src": "pg"
+   },
+   {
+    "s": "frostbell-snow-plow-village",
+    "t": "Frostbell: Snow Plow Village",
+    "src": "pg"
+   },
+   {
+    "s": "steal--grow",
+    "t": "Steal & Grow!",
+    "src": "pg"
+   },
+   {
+    "s": "rat-rush-sniper-3d",
+    "t": "Rat Rush: Sniper 3D",
+    "src": "pg"
+   },
+   {
+    "s": "car-destruction-derby-arena",
+    "t": "Car Destruction Derby Arena",
+    "src": "pg"
+   },
+   {
+    "s": "rust-to-rush",
+    "t": "Rust to Rush",
+    "src": "pg"
+   }
+  ],
+  "removed": 1
  }
 ]
