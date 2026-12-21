@@ -35373,5 +35373,58 @@
    }
   ],
   "removed": 1
+ },
+ {
+  "date": "2026-12-22",
+  "pg": 3209,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "8-ball-pool",
+    "t": "8 Ball Pool",
+    "src": "pg"
+   },
+   {
+    "s": "asmr-diamond-sort",
+    "t": "ASMR Diamond Sort",
+    "src": "pg"
+   },
+   {
+    "s": "dice-army",
+    "t": "Dice Army",
+    "src": "pg"
+   },
+   {
+    "s": "dont-burn-it",
+    "t": "Don't Burn it!",
+    "src": "pg"
+   },
+   {
+    "s": "hospital-anomalies-merge",
+    "t": "Hospital Anomalies Merge",
+    "src": "pg"
+   },
+   {
+    "s": "moon-cleaning-simulator",
+    "t": "Moon Cleaning Simulator",
+    "src": "pg"
+   },
+   {
+    "s": "sand-sort-truck-parking-puzzle",
+    "t": "Sand Sort: Truck Parking Puzzle",
+    "src": "pg"
+   },
+   {
+    "s": "school-legend-school-life-simulator",
+    "t": "School Legend: School Life Simulator",
+    "src": "pg"
+   },
+   {
+    "s": "water-block-number-merge",
+    "t": "Water Block: Number Merge",
+    "src": "pg"
+   }
+  ],
+  "removed": 1
  }
 ]
