@@ -35446,5 +35446,43 @@
    }
   ],
   "removed": 1
+ },
+ {
+  "date": "2026-12-23",
+  "pg": 3215,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "the-baby-in-horror",
+    "t": "The Baby in Horror",
+    "src": "pg"
+   },
+   {
+    "s": "super-frog-adventure",
+    "t": "Super Frog Adventure",
+    "src": "pg"
+   },
+   {
+    "s": "orbadrone-robot-escape",
+    "t": "OrbaDrone - Robot Escape",
+    "src": "pg"
+   },
+   {
+    "s": "soccer-training",
+    "t": "Soccer Training",
+    "src": "pg"
+   },
+   {
+    "s": "ball-bounce-try-it",
+    "t": "Ball Bounce: Try It",
+    "src": "pg"
+   },
+   {
+    "s": "zen-free-cell",
+    "t": "Zen Free Cell",
+    "src": "pg"
+   }
+  ],
+  "removed": 4
  }
 ]
