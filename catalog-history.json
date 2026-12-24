@@ -35484,5 +35484,63 @@
    }
   ],
   "removed": 4
+ },
+ {
+  "date": "2026-12-24",
+  "pg": 3225,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "100-doors-escape-room",
+    "t": "100 Doors Escape Room",
+    "src": "pg"
+   },
+   {
+    "s": "chips-vs-chips",
+    "t": "Chips vs Chips",
+    "src": "pg"
+   },
+   {
+    "s": "destroy-it-all--city-sandbox",
+    "t": "Destroy It All! — City Sandbox",
+    "src": "pg"
+   },
+   {
+    "s": "hang-on-gary",
+    "t": "Hang On, Gary!",
+    "src": "pg"
+   },
+   {
+    "s": "playground-3d-operation-echo",
+    "t": "Playground 3D: Operation Echo",
+    "src": "pg"
+   },
+   {
+    "s": "punch-it",
+    "t": "Punch It",
+    "src": "pg"
+   },
+   {
+    "s": "woodland-workshop",
+    "t": "Woodland Workshop",
+    "src": "pg"
+   },
+   {
+    "s": "yaga-match",
+    "t": "Yaga Match",
+    "src": "pg"
+   },
+   {
+    "s": "christmas-village-rescue",
+    "t": "Christmas Village Rescue",
+    "src": "pg"
+   },
+   {
+    "s": "block-smash-physics-lab",
+    "t": "Block Smash: Physics Lab",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
  }
 ]
