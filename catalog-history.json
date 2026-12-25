@@ -35542,5 +35542,58 @@
    }
   ],
   "removed": 0
+ },
+ {
+  "date": "2026-12-25",
+  "pg": 3231,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "block-out",
+    "t": "Block Out!",
+    "src": "pg"
+   },
+   {
+    "s": "celebrity-new-year-world-tour",
+    "t": "Celebrity New Year World Tour",
+    "src": "pg"
+   },
+   {
+    "s": "eight-on-the-descent",
+    "t": "Eight on the Descent",
+    "src": "pg"
+   },
+   {
+    "s": "odd-sock",
+    "t": "Odd Sock",
+    "src": "pg"
+   },
+   {
+    "s": "snipe-for-animals-1",
+    "t": "Snipe For Animals: +1",
+    "src": "pg"
+   },
+   {
+    "s": "100-floors-of-parkour-with-obby",
+    "t": "100 Floors of Parkour with Obby",
+    "src": "pg"
+   },
+   {
+    "s": "flower-shop-simulator",
+    "t": "Flower Shop Simulator",
+    "src": "pg"
+   },
+   {
+    "s": "outrun-the-gaint-cat",
+    "t": "Outrun the gaint cat!",
+    "src": "pg"
+   },
+   {
+    "s": "ragdoll-tyccon",
+    "t": "Ragdoll Tyccon",
+    "src": "pg"
+   }
+  ],
+  "removed": 3
  }
 ]
