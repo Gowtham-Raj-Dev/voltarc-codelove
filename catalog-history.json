@@ -35595,5 +35595,43 @@
    }
   ],
   "removed": 3
+ },
+ {
+  "date": "2026-12-29",
+  "pg": 3237,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "climb-the-leaderboard",
+    "t": "Climb The Leaderboard",
+    "src": "pg"
+   },
+   {
+    "s": "obby-laser-hero-vs-towers",
+    "t": "Obby: Laser Hero vs Towers",
+    "src": "pg"
+   },
+   {
+    "s": "voxel-front",
+    "t": "Voxel Front",
+    "src": "pg"
+   },
+   {
+    "s": "obby-feed-the-giant",
+    "t": "Obby Feed the Giant",
+    "src": "pg"
+   },
+   {
+    "s": "rider-horizon",
+    "t": "Rider Horizon",
+    "src": "pg"
+   },
+   {
+    "s": "football-merge-champions",
+    "t": "Football Merge Champions",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
  }
 ]
