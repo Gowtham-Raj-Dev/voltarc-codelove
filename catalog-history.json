@@ -35633,5 +35633,373 @@
    }
   ],
   "removed": 0
+ },
+ {
+  "date": "2026-12-30",
+  "pg": 3307,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "1-catch-a-fish",
+    "t": "+1 Catch a Fish",
+    "src": "pg"
+   },
+   {
+    "s": "animal-sled-rush-game",
+    "t": "Animal Sled Rush Game",
+    "src": "pg"
+   },
+   {
+    "s": "golf-for-animals",
+    "t": "Golf For Animals",
+    "src": "pg"
+   },
+   {
+    "s": "hook-adventure",
+    "t": "Hook Adventure",
+    "src": "pg"
+   },
+   {
+    "s": "island-under-siege-3d",
+    "t": "Island Under Siege 3D",
+    "src": "pg"
+   },
+   {
+    "s": "moto-brawl-city",
+    "t": "Moto Brawl City",
+    "src": "pg"
+   },
+   {
+    "s": "motocross-dirt-to-champion",
+    "t": "Motocross Dirt to Champion",
+    "src": "pg"
+   },
+   {
+    "s": "obby-swing-for-egg",
+    "t": "Obby Swing for Egg",
+    "src": "pg"
+   },
+   {
+    "s": "treasure-detector-simulator",
+    "t": "Treasure Detector Simulator",
+    "src": "pg"
+   },
+   {
+    "s": "vehicle-transforms-race",
+    "t": "Vehicle Transforms Race",
+    "src": "pg"
+   },
+   {
+    "s": "zombie-tower-evolution",
+    "t": "Zombie Tower Evolution",
+    "src": "pg"
+   },
+   {
+    "s": "hamster-kombat-billionaires-journey",
+    "t": "Hamster Kombat: Billionaire's Journey",
+    "src": "pg"
+   },
+   {
+    "s": "mob-rush",
+    "t": "Mob Rush",
+    "src": "pg"
+   },
+   {
+    "s": "ball-sweep",
+    "t": "Ball Sweep",
+    "src": "pg"
+   },
+   {
+    "s": "obby-bait-toss",
+    "t": " Obby Bait Toss",
+    "src": "pg"
+   },
+   {
+    "s": "russian-parking--drive",
+    "t": "Russian Parking & Drive",
+    "src": "pg"
+   },
+   {
+    "s": "karate-champion",
+    "t": "Karate Champion",
+    "src": "pg"
+   },
+   {
+    "s": "star-balls-brick-breaker",
+    "t": "Star Balls: Brick Breaker",
+    "src": "pg"
+   },
+   {
+    "s": "battle-field-animals",
+    "t": "Battle Field Animals",
+    "src": "pg"
+   },
+   {
+    "s": "serie-toilet-monster-battle",
+    "t": "Serie Toilet Monster Battle",
+    "src": "pg"
+   },
+   {
+    "s": "arcane-rumble",
+    "t": "Arcane Rumble",
+    "src": "pg"
+   },
+   {
+    "s": "vacuum-treasures-asmr",
+    "t": "Vacuum Treasures ASMR",
+    "src": "pg"
+   },
+   {
+    "s": "street-fighter-simulator",
+    "t": "Street Fighter Simulator",
+    "src": "pg"
+   },
+   {
+    "s": "pic-gravity",
+    "t": "Pic Gravity",
+    "src": "pg"
+   },
+   {
+    "s": "go-little-ant",
+    "t": "Go, Little Ant",
+    "src": "pg"
+   },
+   {
+    "s": "deep-mine-incremental",
+    "t": "Deep Mine Incremental",
+    "src": "pg"
+   },
+   {
+    "s": "sticky-wheels",
+    "t": "Sticky Wheels",
+    "src": "pg"
+   },
+   {
+    "s": "bubblobs-2048",
+    "t": "Bubblobs 2048",
+    "src": "pg"
+   },
+   {
+    "s": "tank-wars-2d",
+    "t": "Tank Wars 2D",
+    "src": "pg"
+   },
+   {
+    "s": "sandworks-glass-frontier",
+    "t": "Sandworks: Glass Frontier",
+    "src": "pg"
+   },
+   {
+    "s": "letal-sniper-hide-and-seek",
+    "t": "Letal Sniper: Hide and seek",
+    "src": "pg"
+   },
+   {
+    "s": "gangster-cat",
+    "t": "Gangster Cat",
+    "src": "pg"
+   },
+   {
+    "s": "slice--guess",
+    "t": "Slice & Guess!",
+    "src": "pg"
+   },
+   {
+    "s": "packery-cozy-packing-simulator",
+    "t": "Packery: Cozy Packing Simulator",
+    "src": "pg"
+   },
+   {
+    "s": "supermarket-clean-sweep",
+    "t": "Supermarket Clean Sweep",
+    "src": "pg"
+   },
+   {
+    "s": "chair-party",
+    "t": "Chair Party",
+    "src": "pg"
+   },
+   {
+    "s": "world-pony-dash",
+    "t": "World Pony Dash",
+    "src": "pg"
+   },
+   {
+    "s": "yarn-sort-craze",
+    "t": "Yarn sort craze",
+    "src": "pg"
+   },
+   {
+    "s": "merge-and-drive",
+    "t": "merge and drive",
+    "src": "pg"
+   },
+   {
+    "s": "yard-tag",
+    "t": "Yard Tag!",
+    "src": "pg"
+   },
+   {
+    "s": "texas-open-world-racing",
+    "t": "Texas Open World Racing",
+    "src": "pg"
+   },
+   {
+    "s": "color-cards",
+    "t": "Color Cards",
+    "src": "pg"
+   },
+   {
+    "s": "sneak--strike",
+    "t": "Sneak & Strike",
+    "src": "pg"
+   },
+   {
+    "s": "highway-gt-traffic-racing",
+    "t": "Highway GT: Traffic Racing",
+    "src": "pg"
+   },
+   {
+    "s": "slipline-night-pursuit",
+    "t": "Slipline: Night Pursuit",
+    "src": "pg"
+   },
+   {
+    "s": "beamkeeper",
+    "t": "Beamkeeper",
+    "src": "pg"
+   },
+   {
+    "s": "1-build-waterpark",
+    "t": "+1 Build Waterpark",
+    "src": "pg"
+   },
+   {
+    "s": "arrow-launch",
+    "t": "Arrow Launch",
+    "src": "pg"
+   },
+   {
+    "s": "clean-my-car-wash--garage",
+    "t": "Clean My Car: Wash & Garage",
+    "src": "pg"
+   },
+   {
+    "s": "fix--restore",
+    "t": "Fix & Restore",
+    "src": "pg"
+   },
+   {
+    "s": "adventure-acox",
+    "t": "Adventure Acox",
+    "src": "pg"
+   },
+   {
+    "s": "drop-a-egg-to-the-core",
+    "t": "Drop a Egg To The Core",
+    "src": "pg"
+   },
+   {
+    "s": "asmr-relax-minigames",
+    "t": "ASMR Relax MiniGames",
+    "src": "pg"
+   },
+   {
+    "s": "build-your-house",
+    "t": "Build Your House",
+    "src": "pg"
+   },
+   {
+    "s": "cleaning-my-room",
+    "t": "Cleaning My Room",
+    "src": "pg"
+   },
+   {
+    "s": "ragdoll-slice-master",
+    "t": "Ragdoll Slice Master",
+    "src": "pg"
+   },
+   {
+    "s": "noob-playground--sandbox--craft",
+    "t": "Noob Playground - Sandbox & Craft",
+    "src": "pg"
+   },
+   {
+    "s": "lucky-luggage",
+    "t": "Lucky Luggage",
+    "src": "pg"
+   },
+   {
+    "s": "spoon-vs-desert",
+    "t": "Spoon vs Desert",
+    "src": "pg"
+   },
+   {
+    "s": "potato-boss",
+    "t": "Potato Boss",
+    "src": "pg"
+   },
+   {
+    "s": "lift-boss",
+    "t": "Lift Boss",
+    "src": "pg"
+   },
+   {
+    "s": "dusty-planets",
+    "t": "Dusty Planets",
+    "src": "pg"
+   },
+   {
+    "s": "clicky-world",
+    "t": "Clicky World",
+    "src": "pg"
+   },
+   {
+    "s": "black-tide",
+    "t": "Black Tide",
+    "src": "pg"
+   },
+   {
+    "s": "herd-boss",
+    "t": "Herd Boss",
+    "src": "pg"
+   },
+   {
+    "s": "istanbul-bus-sim",
+    "t": "Istanbul Bus Sim",
+    "src": "pg"
+   },
+   {
+    "s": "simulator-club",
+    "t": "Simulator Club",
+    "src": "pg"
+   },
+   {
+    "s": "dustbound",
+    "t": "Dustbound",
+    "src": "pg"
+   },
+   {
+    "s": "shadow-of-attila",
+    "t": "Shadow of Attila",
+    "src": "pg"
+   },
+   {
+    "s": "raptor-pack",
+    "t": "Raptor Pack",
+    "src": "pg"
+   },
+   {
+    "s": "mouse-gang",
+    "t": "Mouse Gang",
+    "src": "pg"
+   },
+   {
+    "s": "megalodon-run",
+    "t": "Megalodon Run",
+    "src": "pg"
+   }
+  ],
+  "removed": 2
  }
 ]
