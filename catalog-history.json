@@ -36001,5 +36001,178 @@
    }
   ],
   "removed": 2
+ },
+ {
+  "date": "2026-12-31",
+  "pg": 3340,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "angry-twister",
+    "t": "Angry Twister",
+    "src": "pg"
+   },
+   {
+    "s": "ants--guns",
+    "t": "Ants & Guns",
+    "src": "pg"
+   },
+   {
+    "s": "ash-homebound",
+    "t": "ASH: Homebound",
+    "src": "pg"
+   },
+   {
+    "s": "asmr-tattoo-salon",
+    "t": "ASMR Tattoo Salon",
+    "src": "pg"
+   },
+   {
+    "s": "aura-jigsaw-relaxing-puzzles",
+    "t": "Aura Jigsaw: Relaxing Puzzles",
+    "src": "pg"
+   },
+   {
+    "s": "bike-parkour",
+    "t": "Bike Parkour",
+    "src": "pg"
+   },
+   {
+    "s": "bits--pieces",
+    "t": "Bits & Pieces",
+    "src": "pg"
+   },
+   {
+    "s": "bmw-m5-f90--underground-parking-3d",
+    "t": "BMW M5 F90 — Underground Parking 3D",
+    "src": "pg"
+   },
+   {
+    "s": "brainrot-baking--co",
+    "t": "Brainrot Baking & Co.",
+    "src": "pg"
+   },
+   {
+    "s": "car-evolution-upgrade-rush",
+    "t": "Car Evolution: Upgrade Rush",
+    "src": "pg"
+   },
+   {
+    "s": "color-craft-asmr",
+    "t": "Color Craft ASMR",
+    "src": "pg"
+   },
+   {
+    "s": "crushery--hydraulic-press-asmr",
+    "t": "Crushery - Hydraulic Press ASMR",
+    "src": "pg"
+   },
+   {
+    "s": "domino-sort",
+    "t": "Domino Sort",
+    "src": "pg"
+   },
+   {
+    "s": "duet-origins",
+    "t": "DUET Origins",
+    "src": "pg"
+   },
+   {
+    "s": "eights-party",
+    "t": "Eights Party",
+    "src": "pg"
+   },
+   {
+    "s": "fashion-makeover-design--runway",
+    "t": "Fashion Makeover: Design & Runway",
+    "src": "pg"
+   },
+   {
+    "s": "obby-chop-trees-for-animals",
+    "t": "Obby Chop Trees for Animals",
+    "src": "pg"
+   },
+   {
+    "s": "peacekeep",
+    "t": "Peacekeep",
+    "src": "pg"
+   },
+   {
+    "s": "potion-class",
+    "t": "Potion Class",
+    "src": "pg"
+   },
+   {
+    "s": "roller-ecsape",
+    "t": "Roller Ecsape",
+    "src": "pg"
+   },
+   {
+    "s": "rug-wash-diy",
+    "t": "Rug Wash DIY",
+    "src": "pg"
+   },
+   {
+    "s": "satisfying-restore",
+    "t": "Satisfying Restore",
+    "src": "pg"
+   },
+   {
+    "s": "shawarma-anomaly",
+    "t": "Shawarma Anomaly",
+    "src": "pg"
+   },
+   {
+    "s": "shoes-outlet-bussiness-game",
+    "t": "Shoes outlet Bussiness Game",
+    "src": "pg"
+   },
+   {
+    "s": "sunset-shift",
+    "t": "Sunset Shift",
+    "src": "pg"
+   },
+   {
+    "s": "tofu-dodge",
+    "t": "Tofu Dodge",
+    "src": "pg"
+   },
+   {
+    "s": "vampirez",
+    "t": "Vampirez",
+    "src": "pg"
+   },
+   {
+    "s": "water-buckets",
+    "t": "Water Buckets",
+    "src": "pg"
+   },
+   {
+    "s": "tap-out-traffic--car-jam",
+    "t": "Tap Out Traffic - Car Jam",
+    "src": "pg"
+   },
+   {
+    "s": "glass-workshop",
+    "t": "Glass workshop",
+    "src": "pg"
+   },
+   {
+    "s": "red-vs-blue-gun-duel",
+    "t": "Red vs Blue: Gun Duel",
+    "src": "pg"
+   },
+   {
+    "s": "sorter-idle",
+    "t": "Sorter Idle",
+    "src": "pg"
+   },
+   {
+    "s": "cargo-truck-simulator-game",
+    "t": "Cargo Truck Simulator Game",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
  }
 ]
