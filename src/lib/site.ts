@@ -1,4 +1,4 @@
-/** Global site identity, SEO metadata, and CodeLove Community Network links. */
+/** Global site identity, SEO metadata, and CodeLove network links. */
 export const SITE = {
   name: "VOLTARC",
   shortName: "VOLTARC",

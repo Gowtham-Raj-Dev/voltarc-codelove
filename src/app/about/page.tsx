@@ -26,7 +26,7 @@ export default function AboutPage() {
           <a href={CODELOVE_NETWORK.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#FF1E42] hover:underline">
             CodeLove
           </a>{" "}
-          community ecosystem by{" "}
+          network by{" "}
           <a href={SITE.authorUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink hover:text-[#FF1E42]">
             {SITE.author}
           </a>
@@ -43,7 +43,7 @@ export default function AboutPage() {
       </div>
 
       <div className="card-elevation rounded-3xl border border-line bg-surface p-8 space-y-4">
-        <h2 className="font-heading text-xl font-bold text-ink">CodeLove Community &amp; Sibling Tools</h2>
+        <h2 className="font-heading text-xl font-bold text-ink">CodeLove network</h2>
         <p className="text-sm text-ink-2">Explore more free web apps, video studios, converters, and games across our network:</p>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
           {CODELOVE_NETWORK.tools.map((tool) => (

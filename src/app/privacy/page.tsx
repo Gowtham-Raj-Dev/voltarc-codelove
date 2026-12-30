@@ -20,6 +20,9 @@ export default function PrivacyPage() {
           When you click &ldquo;Play Now&rdquo; on a game, the game opens inside an embedded Playgama or GameMonetize iframe. Playgama, GameMonetize and embedded game providers may use cookies or local storage inside the iframe to save game progress, process optional in-game purchases, and serve in-game advertising in accordance with their privacy policies.
         </p>
         <p>
+          If you send a message from the contact page, we store your name, email address and message in Google Firebase so we can read it and reply. We use it only for that. To have a message deleted, email us.
+        </p>
+        <p>
           Questions? Contact us at{" "}
           <a href={`mailto:${SITE.email}`} className="text-[#FF1E42] hover:underline">
             {SITE.email}

@@ -13,6 +13,7 @@ import {
   Heart,
   History,
   Layers,
+  Mail,
   Menu,
   Play,
   Search,
@@ -37,7 +38,7 @@ const PRIMARY_NAV_LINKS = [
 
 const MORE_NAV_LINKS = [
   { href: "/collections/", label: "Collections", icon: Layers },
-  { href: "/community/", label: "Community", icon: Sparkles },
+  { href: "/contact/", label: "Contact", icon: Mail },
   { href: "/games/", label: "All Games", icon: Search },
 ] as const;
 

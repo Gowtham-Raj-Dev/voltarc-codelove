@@ -460,7 +460,7 @@ const indexKB = Math.round(fs.statSync(path.join(PUBLIC_DATA_DIR, "games-index.j
   const staticPaths = [
     "/", "/games/", "/more-games/", "/categories/", "/trending/", "/new-games/",
     "/collections/", "/favorites/", "/recently-played/", "/about/", "/privacy/", "/terms/",
-    "/community/", "/contact/",
+    "/contact/",
   ];
   const entries = [
     ...staticPaths.map((p) => ({

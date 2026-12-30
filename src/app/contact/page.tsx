@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail } from "lucide-react";
+import ContactPanel from "@/components/contact-panel";
 import { absoluteUrl, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,15 +15,15 @@ export default function ContactPage() {
         <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#FF1E42]">Contact</p>
         <h1 className="font-heading text-3xl font-bold text-ink">Get in Touch</h1>
         <p className="text-sm sm:text-base text-ink-2">
-          Have feedback on a game, broken embed report, or partnership inquiry for {SITE.domainName}? Reach out anytime.
+          Have feedback on a game, broken embed report, or partnership inquiry for {SITE.domainName}? Send us a message.
         </p>
-        <a
-          href={`mailto:${SITE.email}`}
-          className="inline-flex items-center gap-2 rounded-full bg-[#FF1E42] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#FF3355]"
-        >
-          <Mail className="h-4 w-4" />
-          {SITE.email}
-        </a>
+        <ContactPanel
+          site="voltarc.codelove.in"
+          email={SITE.email}
+          accent="#FF1E42"
+          accentInk="#ffffff"
+          bugHint="Which game? What happened? Add your device and browser."
+        />
       </div>
     </div>
   );

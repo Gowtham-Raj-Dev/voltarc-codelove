@@ -18,7 +18,6 @@
 - [About VOLTARC](https://voltarc.codelove.in/about/): Platform overview and details.
 
 ## Info & Legal
-- [Community](https://voltarc.codelove.in/community/)
 - [Contact](https://voltarc.codelove.in/contact/)
 - [Privacy Policy](https://voltarc.codelove.in/privacy/)
 - [Terms of Use](https://voltarc.codelove.in/terms/)

@@ -44,7 +44,6 @@ export function SiteFooter() {
             <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-ink">VOLTARC</h3>
             <ul className="mt-3 space-y-2 text-sm text-ink-2">
               <li><Link href="/about/" className="hover:text-[#FF1E42]">About</Link></li>
-              <li><Link href="/community/" className="hover:text-[#FF1E42]">Community</Link></li>
               <li><Link href="/contact/" className="hover:text-[#FF1E42]">Contact</Link></li>
               <li><Link href="/privacy/" className="hover:text-[#FF1E42]">Privacy</Link></li>
               <li><Link href="/terms/" className="hover:text-[#FF1E42]">Terms</Link></li>
@@ -52,14 +51,39 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <nav aria-label="CodeLove Network" className="border-t border-line pt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-2">
-          <span className="font-heading font-bold uppercase tracking-wider text-ink">CodeLove Network:</span>
-          {CODELOVE_NETWORK.tools.map((site) => (
-            <a key={site.url} href={site.url} target="_blank" rel="noopener noreferrer" title={site.desc} className="hover:text-[#FF1E42]">
-              {site.name}
+        {/* CodeLove network with the logo beside it, same as every CodeLove site */}
+        <div className="grid gap-10 border-t border-line pt-8 lg:grid-cols-[1fr_auto] lg:items-start">
+          <nav aria-label="CodeLove network">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-ink">CodeLove network</h3>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-ink-2 sm:grid-cols-3 lg:grid-cols-4">
+              {CODELOVE_NETWORK.tools.map((site) => (
+                <li key={site.url}>
+                  <a href={site.url} target="_blank" rel="noopener noreferrer" title={site.desc} className="hover:text-[#FF1E42]">
+                    {site.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="max-w-[260px] lg:justify-self-end">
+            <a
+              href="https://codelove.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="CodeLove — codelove.in"
+              className="block w-fit transition-opacity hover:opacity-85"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/codelove/codelove-footer-on-light.png" alt="CodeLove" width={704} height={144} loading="lazy" className="h-12 w-auto dark:hidden" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/codelove/codelove-footer-on-dark.png" alt="CodeLove" width={704} height={144} loading="lazy" className="hidden dark:block h-12 w-auto" />
             </a>
-          ))}
-        </nav>
+            {/* What CodeLove is, in one line — same text on every CodeLove site. */}
+            <p className="mt-4 text-sm leading-relaxed text-ink-2">
+              CodeLove makes free web tools, apps and games for creators, students and developers — simple to use, no hidden fees.
+            </p>
+          </div>
+        </div>
 
         <div className="flex flex-col gap-2 border-t border-line pt-5 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {SITE.name} ({SITE.domainName}) · Part of <a href={SITE.publisherUrl} target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-[#FF1E42]">{SITE.publisher}</a></p>
