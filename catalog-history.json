@@ -36004,7 +36004,7 @@
  },
  {
   "date": "2026-12-31",
-  "pg": 3340,
+  "pg": 3342,
   "gm": 6900,
   "added": [
    {
@@ -36171,8 +36171,88 @@
     "s": "cargo-truck-simulator-game",
     "t": "Cargo Truck Simulator Game",
     "src": "pg"
+   },
+   {
+    "s": "knife-for-animals",
+    "t": "Knife For Animals",
+    "src": "pg"
+   },
+   {
+    "s": "renovate",
+    "t": "Renovate",
+    "src": "pg"
+   },
+   {
+    "s": "water-sort-bottles--cocktails",
+    "t": "Water Sort: Bottles & Cocktails",
+    "src": "pg"
+   },
+   {
+    "s": "eggy-car-2",
+    "t": "Eggy Car 2",
+    "src": "pg"
+   },
+   {
+    "s": "nuts--bolts-sorting",
+    "t": "Nuts & Bolts: Sorting",
+    "src": "pg"
+   },
+   {
+    "s": "mahjong-find-pairs",
+    "t": "Mahjong: Find Pairs",
+    "src": "pg"
+   },
+   {
+    "s": "goddess-shot-trick",
+    "t": "GODDESS SHOT TRICK",
+    "src": "pg"
+   },
+   {
+    "s": "flip-for-profit",
+    "t": "Flip For Profit",
+    "src": "pg"
+   },
+   {
+    "s": "police-simulator-3d",
+    "t": "Police Simulator 3D",
+    "src": "pg"
+   },
+   {
+    "s": "voxel-chess",
+    "t": "Voxel Chess",
+    "src": "pg"
+   },
+   {
+    "s": "half-ragdoll",
+    "t": "Half Ragdoll",
+    "src": "pg"
+   },
+   {
+    "s": "13-days-to-escape",
+    "t": "13 Days to Escape",
+    "src": "pg"
+   },
+   {
+    "s": "realistic-ragdoll-city",
+    "t": "Realistic Ragdoll City",
+    "src": "pg"
+   },
+   {
+    "s": "bleak-lab",
+    "t": "Bleak Lab",
+    "src": "pg"
+   },
+   {
+    "s": "1-climb-and-jump",
+    "t": "+1 Climb and Jump",
+    "src": "pg"
+   },
+   {
+    "s": "nose-spa-asmr",
+    "t": "Nose Spa ASMR",
+    "src": "pg"
    }
   ],
-  "removed": 0
+  "removed": 14
  }
 ]
