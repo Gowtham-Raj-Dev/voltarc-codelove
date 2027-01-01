@@ -36254,5 +36254,48 @@
    }
   ],
   "removed": 14
+ },
+ {
+  "date": "2027-01-02",
+  "pg": 3349,
+  "gm": 6900,
+  "added": [
+   {
+    "s": "1-power-to-destroy-a-planet",
+    "t": "+1 Power to Destroy a Planet",
+    "src": "pg"
+   },
+   {
+    "s": "animal-hospital-zero",
+    "t": "Animal Hospital Zero",
+    "src": "pg"
+   },
+   {
+    "s": "car-dealer-simulator",
+    "t": "Car Dealer Simulator",
+    "src": "pg"
+   },
+   {
+    "s": "clunker-rush",
+    "t": "Clunker Rush",
+    "src": "pg"
+   },
+   {
+    "s": "do-not-stop",
+    "t": "Do Not Stop",
+    "src": "pg"
+   },
+   {
+    "s": "espace-from-mouse",
+    "t": "Espace from Mouse",
+    "src": "pg"
+   },
+   {
+    "s": "obby-sandbox",
+    "t": "Obby Sandbox",
+    "src": "pg"
+   }
+  ],
+  "removed": 0
  }
 ]
