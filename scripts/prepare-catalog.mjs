@@ -469,6 +469,12 @@ const indexKB = Math.round(fs.statSync(path.join(PUBLIC_DATA_DIR, "games-index.j
       pri: p === "/" ? "1.0" : "0.8",
       img: "",
     })),
+    ...JSON.parse(fs.readFileSync(path.join(ROOT, "src", "data", "topics.json"), "utf8")).map((t) => ({
+      loc: abs(`/topic/${t.slug}/`),
+      freq: "weekly",
+      pri: "0.9",
+      img: "",
+    })),
     ...genresList.map((g) => ({
       loc: abs(`/category/${g.slug}/`),
       freq: "weekly",

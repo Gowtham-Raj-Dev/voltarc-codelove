@@ -176,7 +176,7 @@ export function HomeDiscovery() {
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
           <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
-            VOLTARC — Free Online Browser Games
+            Free Online Games on VOLTARC
           </h1>
           <p className="text-sm text-ink-2">
             Play {CATALOG_META.totalGames.toLocaleString()} dedicated &amp; {(CATALOG_META.totalMoreGames || 36000).toLocaleString()}+ instant HTML5 &amp; 3D WebGL games — no download, no login.

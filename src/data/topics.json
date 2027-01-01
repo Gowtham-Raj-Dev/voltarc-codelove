@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "simulator-games",
+    "name": "Simulator Games",
+    "match": "simulator",
+    "intro": "Drive a truck, run a family, fix cars or work in a hospital. Simulator games let you try a job or a life for a few minutes, without a goal you can lose.",
+    "faqs": [
+      {
+        "q": "Can I play simulator games online without downloading?",
+        "a": "Yes. Every simulator on this page runs in the browser. Press play and it loads, no installation and no account."
+      },
+      {
+        "q": "Which simulator is easy to start with?",
+        "a": "Car parking and bus driving: the controls are only steer, go and brake."
+      }
+    ]
+  },
+  {
+    "slug": "pregnant-mother-and-family-games",
+    "name": "Pregnant Mother and Family Games",
+    "match": "pregnan|\\bmom\\b|mommy|mother|family|daddy|newborn",
+    "intro": "Family life games: look after a pregnant mom, a newborn or a busy house. Cook, clean, visit the doctor and keep everybody happy.",
+    "faqs": [
+      {
+        "q": "Where can I play Pregnant Mother Simulator online?",
+        "a": "Here on VOLTARC. Open the game on this page and it starts in your browser, free and without a download."
+      },
+      {
+        "q": "Do these games work on a phone?",
+        "a": "Most of them do, because you only tap and drag."
+      }
+    ]
+  },
+  {
+    "slug": "truck-games",
+    "name": "Truck Games",
+    "match": "truck",
+    "intro": "Long roads, heavy loads and tight parking lots. Drive cargo trucks, monster trucks and off-road haulers in 3D.",
+    "faqs": [
+      {
+        "q": "What is the difference between truck and monster truck games?",
+        "a": "Truck games are about careful driving and delivery. Monster truck games are about jumps and crushing things."
+      },
+      {
+        "q": "How do I park a long truck?",
+        "a": "Turn the wheel the opposite way when you go back: steer left and the trailer goes right. Go slowly and correct early."
+      }
+    ]
+  },
+  {
+    "slug": "bus-games",
+    "name": "Bus Games",
+    "match": "\\bbus\\b",
+    "intro": "Drive a city bus, pick up passengers or sort a traffic jam full of buses. Both driving and puzzle games are in this list.",
+    "faqs": [
+      {
+        "q": "Are there free bus driving games in the browser?",
+        "a": "Yes. The bus simulators on this page run online for free, without an account."
+      },
+      {
+        "q": "What are bus jam games?",
+        "a": "Puzzles. You send the right coloured bus to the waiting people before the parking spots are full."
+      }
+    ]
+  },
+  {
+    "slug": "flying-games",
+    "name": "Airplane and Flying Games",
+    "match": "airplane|flight|\\bplane\\b|pilot|helicopter|\\bfly",
+    "intro": "Take off, land, run an airport or throw a paper plane as far as it goes. Flying games from calm to crazy.",
+    "faqs": [
+      {
+        "q": "Can I play an airplane simulator without a download?",
+        "a": "Yes, the flying games here start in the browser. A laptop with a keyboard gives the best control."
+      },
+      {
+        "q": "How do I land smoothly in a flight game?",
+        "a": "Slow down early, keep the nose slightly up and touch the ground with the back wheels first."
+      }
+    ]
+  },
+  {
+    "slug": "car-mechanic-games",
+    "name": "Car Mechanic and Garage Games",
+    "match": "mechanic|car repair|garage|car wash",
+    "intro": "Take cars apart, change parts, wash, paint and drive them out like new. For everybody who likes to fix things.",
+    "faqs": [
+      {
+        "q": "Is there a car mechanic simulator in the browser?",
+        "a": "Yes. The garage games on this page are played online, free and without an installation."
+      },
+      {
+        "q": "Do I need to know about cars?",
+        "a": "No. The games show which part comes next."
+      }
+    ]
+  },
+  {
+    "slug": "car-parking-games",
+    "name": "Car Parking Games",
+    "match": "parking",
+    "intro": "Squeeze into narrow spots, turn in small yards and finish without a scratch. Parking games train patience more than speed.",
+    "faqs": [
+      {
+        "q": "How do I get better at parking games?",
+        "a": "Move slowly, use the top view if there is one, and straighten the wheels before you go back."
+      },
+      {
+        "q": "Are parking games good on a phone?",
+        "a": "Yes, most have a steering wheel and pedals on the screen."
+      }
+    ]
+  },
+  {
+    "slug": "drift-games",
+    "name": "Drift Games",
+    "match": "drift",
+    "intro": "Slide through corners, collect points for the angle and keep the car under control. Free drift games with real 3D tracks.",
+    "faqs": [
+      {
+        "q": "How do I start a drift?",
+        "a": "Go in fast, tap the handbrake while you steer into the corner, then steer the other way and keep some gas."
+      },
+      {
+        "q": "Which car is easiest to drift?",
+        "a": "One with rear-wheel drive and not too much power. Strong cars spin quickly."
+      }
+    ]
+  },
+  {
+    "slug": "formula-racing-games",
+    "name": "Formula Racing Games",
+    "match": "formula|\\bf1\\b|grand prix",
+    "intro": "Open-wheel cars, short laps and late braking. Race formula cars online without installing anything.",
+    "faqs": [
+      {
+        "q": "Can I play formula racing games for free?",
+        "a": "Yes, the games on this page are free and run in the browser."
+      },
+      {
+        "q": "How do I take corners faster?",
+        "a": "Brake in a straight line before the corner, turn in late and go back to full gas at the exit."
+      }
+    ]
+  },
+  {
+    "slug": "ragdoll-playground-games",
+    "name": "Ragdoll and Sandbox Games",
+    "match": "ragdoll|sandbox|playground",
+    "intro": "Throw, build, drop and test. Ragdoll sandboxes have soft figures, many tools and no rules.",
+    "faqs": [
+      {
+        "q": "What is a ragdoll game?",
+        "a": "A game where the figure has no fixed animation. Its arms and legs follow physics, so every fall looks different."
+      },
+      {
+        "q": "Can I play a ragdoll playground without a download?",
+        "a": "Yes. Choose one on this page and it opens in the browser."
+      }
+    ]
+  },
+  {
+    "slug": "horror-games",
+    "name": "Horror Games",
+    "match": "horror|scary|granny|creepy|nightmare|anomaly|death park",
+    "intro": "Dark houses, strange neighbours and doors you should not open. Use headphones and play with the light off.",
+    "faqs": [
+      {
+        "q": "Can I play horror games online for free?",
+        "a": "Yes. All of these run in the browser without an account."
+      },
+      {
+        "q": "Are these games for children?",
+        "a": "No. Many have sudden shocks and dark pictures. Small children should pick another category."
+      }
+    ]
+  },
+  {
+    "slug": "zombie-games",
+    "name": "Zombie Games",
+    "match": "zombie",
+    "intro": "Hold the base, build a defence or run through an empty city. Zombie shooters, strategy and survival in one list.",
+    "faqs": [
+      {
+        "q": "Which zombie games need no download?",
+        "a": "All on this page. They load in the browser on a computer, and many on a phone too."
+      },
+      {
+        "q": "What is a good start in zombie defence?",
+        "a": "Spend early on income or cheap towers, then upgrade a few strong ones instead of buying many weak ones."
+      }
+    ]
+  },
+  {
+    "slug": "police-games",
+    "name": "Police Games",
+    "match": "police|\\bcop\\b|sheriff",
+    "intro": "Chase cars, catch thieves and patrol the city. Or change sides and try to get away.",
+    "faqs": [
+      {
+        "q": "Are there police car games I can play online?",
+        "a": "Yes, several. Police chase and patrol games on this page start in the browser."
+      },
+      {
+        "q": "How do I win a police chase?",
+        "a": "Cut corners and stay on the inside. Hitting the back side of the other car turns it round."
+      }
+    ]
+  },
+  {
+    "slug": "prison-escape-games",
+    "name": "Prison Escape Games",
+    "match": "prison|jail|barry",
+    "intro": "Plan a way out, jump over traps and don't wake the guard. Parkour and puzzle escapes from jail.",
+    "faqs": [
+      {
+        "q": "What is an obby escape?",
+        "a": "An obstacle course: you jump from platform to platform and start again at the last checkpoint when you fall."
+      },
+      {
+        "q": "How do I get past hard jumps?",
+        "a": "Turn the camera so that you look along the jump, run up straight and press jump at the edge."
+      }
+    ]
+  },
+  {
+    "slug": "farm-and-tractor-games",
+    "name": "Farm and Tractor Games",
+    "match": "farm|tractor|harvest",
+    "intro": "Plough, sow, harvest and sell. Calm farm games and tractor driving for a break.",
+    "faqs": [
+      {
+        "q": "Are there free farming games without a download?",
+        "a": "Yes, every farm game here runs in the browser."
+      },
+      {
+        "q": "How do I earn faster in farm games?",
+        "a": "Plant quick crops while you play and slow ones before you leave."
+      }
+    ]
+  },
+  {
+    "slug": "cooking-and-restaurant-games",
+    "name": "Cooking and Restaurant Games",
+    "match": "cook|restaurant|cafe|kitchen|bakery|burger|pizza|chef",
+    "intro": "Cook orders, decorate cakes and build your own restaurant. Some are quick, others are made to relax.",
+    "faqs": [
+      {
+        "q": "Which cooking games can I play online?",
+        "a": "Burger shops, bakeries, soup kitchens and cafes are on this page, all free in the browser."
+      },
+      {
+        "q": "How do I serve faster?",
+        "a": "Prepare what every guest orders before the rush and serve the ones with the shortest patience first."
+      }
+    ]
+  },
+  {
+    "slug": "merge-games",
+    "name": "Merge Games",
+    "match": "merge",
+    "intro": "Put two equal things together and get a better one. Fruit, cars, castles and dragons, all with the same simple rule.",
+    "faqs": [
+      {
+        "q": "How do merge games work?",
+        "a": "Drag two equal items onto each other. They turn into one item of the next level."
+      },
+      {
+        "q": "How do I keep space on the board?",
+        "a": "Work with one or two kinds at a time and keep the biggest item in a corner."
+      }
+    ]
+  },
+  {
+    "slug": "asmr-and-slime-games",
+    "name": "ASMR and Slime Games",
+    "match": "asmr|slime|squish|pop it|soap|satisfying",
+    "intro": "Press, cut, pop and squeeze. Soft sounds and slow games for a calm head.",
+    "faqs": [
+      {
+        "q": "What is an ASMR game?",
+        "a": "A game made around soft sounds and touch, such as cutting soap or squeezing slime."
+      },
+      {
+        "q": "Is there a tool to make such clips?",
+        "a": "Yes. Our free site satisfying-video-maker.codelove.in makes satisfying simulations and saves them as video."
+      }
+    ]
+  }
+]

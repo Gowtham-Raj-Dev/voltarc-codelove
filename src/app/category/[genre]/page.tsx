@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryView } from "@/components/category-view";
+import { FaqSection } from "@/components/faq-section";
 import { CATALOG_META, getGenreMeta } from "@/lib/catalog";
 import { getGamesByGenre } from "@/lib/catalog-server";
 import { breadcrumbJsonLd, clampDescription, ROBOTS } from "@/lib/seo";
@@ -74,6 +75,12 @@ export default async function CategoryPage({
     .map(([slug]) => getGenreMeta(slug))
     .filter((g): g is NonNullable<typeof g> => Boolean(g));
 
+  const name = `${genre.label.toLowerCase()} games`, mobile = games.filter((g) => g.mobile).length;
+  const faqs = [
+    { q: `Which ${name} can I play for free?`, a: `VOLTARC has ${games.length.toLocaleString()} free ${name}. Popular ones are ${games.slice(0, 5).map((g) => g.title.trim()).join(", ")}.` },
+    { q: `Do I have to download ${name}?`, a: `No. They run in the browser, without an installation and without an account.${mobile ? ` ${mobile.toLocaleString()} of them also work on a phone.` : ""}` },
+  ];
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -102,6 +109,7 @@ export default async function CategoryPage({
         mobileCount={games.filter((g) => g.mobile).length}
         relatedGenres={relatedGenres}
       />
+      <FaqSection title={`Questions about ${genre.label.toLowerCase()} games`} faqs={faqs} />
     </>
   );
 }

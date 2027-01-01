@@ -1,6 +1,6 @@
 # VOLTARC
 
-> Instant-play cloud arcade by CodeLove (https://codelove.in): play 3,000+ free HTML5, 3D WebGL, puzzle, action, and mobile browser games with zero downloads, dark and light theater mode, and cross-device play.
+> Instant-play cloud arcade by CodeLove (https://codelove.in): play 10,000+ free HTML5, 3D WebGL, puzzle, action, and mobile browser games with zero downloads, dark and light theater mode, and cross-device play.
 
 ## Use it when you need
 - Free instant-play HTML5 and 3D WebGL browser games with no installs or sign-up
@@ -16,6 +16,32 @@
 - [Collections](https://voltarc.codelove.in/collections/): Curated game collections.
 - [More Games](https://voltarc.codelove.in/more-games/): Additional CodeLove arcade titles.
 - [About VOLTARC](https://voltarc.codelove.in/about/): Platform overview and details.
+
+## Topics
+- [Free Simulator Games](https://voltarc.codelove.in/topic/simulator-games/): Drive a truck, run a family, fix cars or work in a hospital. Simulator games let you try a job or a life for a few minutes, without a goal you can lose.
+- [Free Pregnant Mother and Family Games](https://voltarc.codelove.in/topic/pregnant-mother-and-family-games/): Family life games: look after a pregnant mom, a newborn or a busy house. Cook, clean, visit the doctor and keep everybody happy.
+- [Free Truck Games](https://voltarc.codelove.in/topic/truck-games/): Long roads, heavy loads and tight parking lots. Drive cargo trucks, monster trucks and off-road haulers in 3D.
+- [Free Bus Games](https://voltarc.codelove.in/topic/bus-games/): Drive a city bus, pick up passengers or sort a traffic jam full of buses. Both driving and puzzle games are in this list.
+- [Free Airplane and Flying Games](https://voltarc.codelove.in/topic/flying-games/): Take off, land, run an airport or throw a paper plane as far as it goes. Flying games from calm to crazy.
+- [Free Car Mechanic and Garage Games](https://voltarc.codelove.in/topic/car-mechanic-games/): Take cars apart, change parts, wash, paint and drive them out like new. For everybody who likes to fix things.
+- [Free Car Parking Games](https://voltarc.codelove.in/topic/car-parking-games/): Squeeze into narrow spots, turn in small yards and finish without a scratch. Parking games train patience more than speed.
+- [Free Drift Games](https://voltarc.codelove.in/topic/drift-games/): Slide through corners, collect points for the angle and keep the car under control. Free drift games with real 3D tracks.
+- [Free Formula Racing Games](https://voltarc.codelove.in/topic/formula-racing-games/): Open-wheel cars, short laps and late braking. Race formula cars online without installing anything.
+- [Free Ragdoll and Sandbox Games](https://voltarc.codelove.in/topic/ragdoll-playground-games/): Throw, build, drop and test. Ragdoll sandboxes have soft figures, many tools and no rules.
+- [Free Horror Games](https://voltarc.codelove.in/topic/horror-games/): Dark houses, strange neighbours and doors you should not open. Use headphones and play with the light off.
+- [Free Zombie Games](https://voltarc.codelove.in/topic/zombie-games/): Hold the base, build a defence or run through an empty city. Zombie shooters, strategy and survival in one list.
+- [Free Police Games](https://voltarc.codelove.in/topic/police-games/): Chase cars, catch thieves and patrol the city. Or change sides and try to get away.
+- [Free Prison Escape Games](https://voltarc.codelove.in/topic/prison-escape-games/): Plan a way out, jump over traps and don't wake the guard. Parkour and puzzle escapes from jail.
+- [Free Farm and Tractor Games](https://voltarc.codelove.in/topic/farm-and-tractor-games/): Plough, sow, harvest and sell. Calm farm games and tractor driving for a break.
+- [Free Cooking and Restaurant Games](https://voltarc.codelove.in/topic/cooking-and-restaurant-games/): Cook orders, decorate cakes and build your own restaurant. Some are quick, others are made to relax.
+- [Free Merge Games](https://voltarc.codelove.in/topic/merge-games/): Put two equal things together and get a better one. Fruit, cars, castles and dragons, all with the same simple rule.
+- [Free ASMR and Slime Games](https://voltarc.codelove.in/topic/asmr-and-slime-games/): Press, cut, pop and squeeze. Soft sounds and slow games for a calm head.
+
+## Short answers
+- Where can I play free online games without downloading? On VOLTARC. It has more than 10,000 games with their own page, and every one starts in the browser without an installation or an account.
+- Can I play on my phone? Yes. Many games are made for touch. On each category page, switch on Mobile to see only those.
+- Are the games really free? Yes. Some games show ads or sell extras inside, but you can start and play all of them without paying.
+- Will it work at school or at work? The games need only a browser. If the network blocks game sites, VOLTARC will not open there either.
 
 ## Info & Legal
 - [Contact](https://voltarc.codelove.in/contact/)

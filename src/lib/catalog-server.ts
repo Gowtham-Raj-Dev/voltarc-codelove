@@ -36,6 +36,12 @@ export function getGamesByGenre(genreSlug: string): GameCardData[] {
   return FULL_GAMES.filter((g) => g.genres.includes(genreSlug)).map(toCardData);
 }
 
+/** Games whose title fits, most popular first. */
+export function getGamesByTitle(match: string): GameCardData[] {
+  const re = new RegExp(match, "i");
+  return FULL_GAMES.filter((g) => re.test(g.title)).map(toCardData);
+}
+
 export function getAllCardGamesSorted(mode: "popular" | "newest" = "popular", limit?: number): GameCardData[] {
   const list =
     mode === "newest"

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { HomeDiscovery } from "@/components/home-discovery";
+import { FaqSection } from "@/components/faq-section";
 import { CATALOG_META } from "@/lib/catalog";
 import { absoluteUrl, SITE } from "@/lib/site";
 
 const totalPlayable = CATALOG_META.totalGames + (CATALOG_META.totalMoreGames || 0);
-const HOME_TITLE = `VOLTARC: Free Online Browser Games — Play ${CATALOG_META.totalGames.toLocaleString()}+ Games`;
+const HOME_TITLE = `Free Online Games – Play ${CATALOG_META.totalGames.toLocaleString()} Browser Games | VOLTARC`;
 const HOME_DESC = `VOLTARC (voltarc.codelove.in) is CodeLove's instant-play browser arcade with ${CATALOG_META.totalGames.toLocaleString()} dedicated game pages and ${totalPlayable.toLocaleString()}+ free HTML5, 3D WebGL, racing, puzzle, and multiplayer games — no download, no login.`;
 
 export const metadata: Metadata = {
@@ -26,6 +27,13 @@ export const metadata: Metadata = {
     description: HOME_DESC,
   },
 };
+
+const FAQS = [
+  { q: "Where can I play free online games without downloading?", a: "On VOLTARC. It has more than 10,000 games with their own page, and every one starts in the browser without an installation or an account." },
+  { q: "Can I play on my phone?", a: "Yes. Many games are made for touch. On each category page, switch on Mobile to see only those." },
+  { q: "Are the games really free?", a: "Yes. Some games show ads or sell extras inside, but you can start and play all of them without paying." },
+  { q: "Will it work at school or at work?", a: "The games need only a browser. If the network blocks game sites, VOLTARC will not open there either." },
+];
 
 const sitelinksJsonLd = [
   {
@@ -64,6 +72,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(sitelinksJsonLd) }}
       />
       <HomeDiscovery />
+      <FaqSection title="Questions about free online games" faqs={FAQS} />
     </>
   );
 }
