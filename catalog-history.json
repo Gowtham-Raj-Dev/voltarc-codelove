@@ -36257,7 +36257,7 @@
  },
  {
   "date": "2027-01-02",
-  "pg": 3349,
+  "pg": 3362,
   "gm": 6900,
   "added": [
    {
@@ -36293,6 +36293,71 @@
    {
     "s": "obby-sandbox",
     "t": "Obby Sandbox",
+    "src": "pg"
+   },
+   {
+    "s": "7-days-in-brainrot-hospital",
+    "t": "7 Days in Brainrot Hospital",
+    "src": "pg"
+   },
+   {
+    "s": "backrooms-ultimate",
+    "t": "Backrooms Ultimate",
+    "src": "pg"
+   },
+   {
+    "s": "bao-pile-market-mania",
+    "t": "Bao Pile: Market Mania",
+    "src": "pg"
+   },
+   {
+    "s": "fight-100-ragdolls",
+    "t": "Fight 100 Ragdolls",
+    "src": "pg"
+   },
+   {
+    "s": "fish-a-new-home",
+    "t": "Fish: A New Home",
+    "src": "pg"
+   },
+   {
+    "s": "flip-parkourist",
+    "t": "Flip Parkourist",
+    "src": "pg"
+   },
+   {
+    "s": "knife-duels",
+    "t": "Knife Duels",
+    "src": "pg"
+   },
+   {
+    "s": "snowball-fight-2-holiday-havoc",
+    "t": "Snowball Fight 2: Holiday Havoc",
+    "src": "pg"
+   },
+   {
+    "s": "stickman-smash",
+    "t": "Stickman Smash",
+    "src": "pg"
+   },
+   {
+    "s": "the-last-train",
+    "t": "The Last Train",
+    "src": "pg"
+   },
+   {
+    "s": "the-sleepover",
+    "t": "THE SLEEPOVER",
+    "src": "pg"
+   },
+   {
+    "s": "tumblemates",
+    "t": "Tumblemates",
+    "src": "pg"
+   },
+   {
+    "s": "water-minigames",
+    "t": "Water Minigames",
     "src": "pg"
    }
   ],
